@@ -13,7 +13,7 @@
 export const STORE_CONFIG = {
   brandName: "Mardonio Chicharronería Café",
   shortName: "Mardonio",
-  logo: "./assets/logo-mardonio-oficial.jpg",
+  logo: "./assets/logo-mardonio-oficial.webp",
   tagline: "Av. Óscar R. Benavides 2847 · Callao",
   locationTitle: "Encuéntranos en el Callao",
   address: "Av. Óscar R. Benavides N.º 2847, Callao",
@@ -62,8 +62,8 @@ export const HERO_PROMO = {
   kicker: "Clásico Chalaco · Recién salido de paila",
   title: "Pan con Chicharrón + Café",
   description:
-    "Pan francés crocante, chicharrón dorado al punto, camote frito, zarza criolla y café pasado humeante.",
-  image: "./assets/hero-chicharron-cafe.png",
+    "Pan francés crocante, chicharrón dorado al punto, camote frito, zarza criolla y café de especialidad.",
+  image: "./assets/hero-chicharron-cafe.webp",
   imageAlt: "Pan con Chicharrón crujiente con camote, salsa criolla y café pasado",
 };
 

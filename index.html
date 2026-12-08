@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#faf6f0" />
+  <title>Mardonio Chicharronería Café | Carta Digital &amp; Club</title>
+  <link rel="stylesheet" href="./styles/theme.css" />
+  <link rel="stylesheet" href="./styles/carta-modals.css" />
+  <link rel="stylesheet" href="./styles/checkout.css" />
+  <link rel="stylesheet" href="./styles/fideliza.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header editorial centrado estilo cafetería -->
+    <header class="topbar">
+      <button
+        type="button"
+        id="btn-toggle-theme"
+        class="icon-pill-btn topbar-icon-btn"
+        aria-label="Activar modo oscuro"
+        aria-pressed="false"
+        title="Cambiar modo claro / oscuro"
+      >
+        <svg id="theme-icon-moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg id="theme-icon-sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
+
+      <div class="topbar-brand-center">
+        <img
+          id="topbar-logo"
+          src="./assets/logo-mardonio-oficial.jpg"
+          alt="Logo Mardonio Chicharronería Café"
+          class="topbar-logo"
+        />
+        <span class="topbar-title" id="topbar-title">Mardonio</span>
+        <span class="topbar-sub">— CHICHARRONERÍA CAFÉ —</span>
+        <span id="topbar-tagline" hidden>Abierto hoy · Av. Colonial, Callao</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button
+          type="button"
+          id="btn-topbar-cart"
+          class="icon-pill-btn topbar-icon-btn topbar-cart-btn"
+          aria-label="Ver pedido"
+          title="Ver pedido"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="topbar-cart-badge" id="topbar-cart-count">0</span>
+        </button>
+        <button
+          type="button"
+          id="btn-open-config"
+          class="icon-pill-btn topbar-icon-btn"
+          aria-label="Configurar WhatsApp del local"
+          title="Ajustar WhatsApp en vivo"
+          hidden
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- VISTA 1: LANDING & CARTA DIGITAL -->
+      <section id="view-carta" class="spa-view is-active" aria-label="Carta Digital">
+        <div id="table-banner" class="table-banner" hidden></div>
+
+        <!-- Barra de búsqueda pill -->
+        <div class="search-bar-wrap">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="input-menu-search"
+            class="search-input"
+            placeholder="Buscar chicharrón, café, jugos..."
+            aria-label="Buscar en la carta"
+            autocomplete="off"
+          />
+        </div>
+
+        <!-- Hero editorial sobre fotografía -->
+        <article class="hero-card">
+          <img
+            id="hero-img"
+            src="./assets/hero-chicharron-cafe.png"
+            alt="Pan con Chicharrón crujiente con camote, salsa criolla y café pasado"
+            class="hero-img"
+          />
+          <div class="hero-overlay"></div>
+          <span class="ribbon-oferta" id="hero-ribbon">OFERTA</span>
+
+          <div class="hero-content">
+            <p class="hero-kicker" id="hero-kicker">Clásico Chalaco · Recién salido de paila</p>
+            <h1 class="hero-title" id="hero-title">Pan con Chicharrón + Café</h1>
+            <p class="hero-desc" id="hero-desc">
+              Pan francés crocante, chicharrón dorado al punto, camote frito, zarza criolla y café pasado humeante.
+            </p>
+            <div class="hero-actions-row">
+              <button type="button" id="btn-hero-whatsapp" class="btn-hero-cta">
+                <span>Pedir ahora</span>
+                <span class="hero-cta-arrow" aria-hidden="true">→</span>
+              </button>
+              <button type="button" id="btn-hero-add" class="btn-hero-add">
+                + <span id="hero-price-val">S/ 20</span>
+              </button>
+            </div>
+          </div>
+          <span id="hero-price-label" hidden>A SOLO</span>
+        </article>
+
+        <!-- Filtros de categoría -->
+        <div class="section-header">
+          <h2 class="section-title">Nuestra Carta</h2>
+          <span class="section-badge">Precios en S/</span>
+        </div>
+
+        <nav class="category-chips" id="category-chips" aria-label="Categorías de la carta"></nav>
+
+        <!-- Listado de productos -->
+        <div class="menu-list" id="menu-list"></div>
+
+        <!-- Tarjeta de Ubicación y Horarios -->
+        <section id="location-card" class="location-card" aria-label="Ubicación del local">
+          <div class="location-head">
+            <div class="location-pin" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+            </div>
+            <div>
+              <h3 class="location-title" id="location-title">Encuéntranos en el Callao</h3>
+              <p class="location-address" id="location-address">Av. Óscar R. Benavides N.º 2847, Callao</p>
+              <p class="location-ref" id="location-reference"></p>
+              <p class="location-hours" id="location-hours">Lun a Dom · 8:30 a.m. – 8:00 p.m.</p>
+            </div>
+          </div>
+          <div class="location-actions">
+            <a id="btn-open-maps" href="#" target="_blank" rel="noopener noreferrer" class="btn-outline-gold">
+              Cómo llegar (Ruta GPS)
+            </a>
+            <button type="button" id="btn-direct-wa" class="btn-outline-wa">
+              Escribir al WhatsApp
+            </button>
+          </div>
+          <div id="map-embed-wrap" class="map-embed-wrap">
+            <iframe
+              id="location-map-embed"
+              class="map-embed-frame"
+              src=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Mapa interactivo de Mardonio Chicharronería Café"
+            ></iframe>
+          </div>
+        </section>
+
+        <!-- Redes Sociales -->
+        <section class="social-section" aria-label="Redes sociales">
+          <p class="social-section-title">Síguenos en redes</p>
+          <div id="social-links" class="social-links-grid"></div>
+        </section>
+
+        <!-- Reseñas en Google Maps -->
+        <section id="reviews-card" class="reviews-card" aria-label="Reseñas en Google">
+          <div class="reviews-stars" aria-hidden="true">★★★★★</div>
+          <h3 class="reviews-title">¿Te gustó tu pedido?</h3>
+          <p class="reviews-desc">Déjanos tu reseña en Google Maps y ayúdanos a seguir mejorando.</p>
+          <a
+            id="btn-google-review"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-google-review"
+          >
+            Dejar reseña en Google
+          </a>
+        </section>
+
+        <!-- Pie Legal -->
+        <footer class="legal-footer" aria-label="Información legal">
+          <span class="legal-brand">Mardonio Chicharronería Café · Callao</span>
+          <div class="legal-links">
+            <button type="button" class="legal-link-btn" data-open-modal="modal-terms">
+              Términos de Pedido
+            </button>
+            <span aria-hidden="true">·</span>
+            <button type="button" class="legal-link-btn" data-open-modal="modal-privacy">
+              Privacidad y Datos
+            </button>
+          </div>
+        </footer>
+      </section>
+
+      <!-- VISTA 2: FIDELIZACARD (MÓDULO DE RETENCIÓN) -->
+      <section id="view-tarjeta" class="spa-view" aria-label="Mi Tarjeta de Cliente" hidden>
+        <div class="loyalty-intro">
+          <span class="loyalty-pill">CLUB MARDONIO · FIDELIZACARD</span>
+          <h2 class="loyalty-heading">Acumula 5 compras y tu próximo café es gratis</h2>
+          <p class="loyalty-sub">
+            Sin descargar apps ni tarjetas de cartón que se pierden. El cliente escanea en caja y suma su sello al instante.
+          </p>
+        </div>
+
+        <div class="vip-card" id="vip-card">
+          <div class="vip-card-top">
+            <div class="vip-brand">
+              <img src="./assets/logo-mardonio.png" alt="Mardonio" class="vip-logo" />
+              <div>
+                <span class="vip-name">Mardonio Café</span>
+                <span class="vip-tier">Tarjeta Cliente Frecuente</span>
+              </div>
+            </div>
+            <span class="vip-counter" id="vip-counter">2 / 5</span>
+          </div>
+
+          <div class="stamps-grid" id="stamps-grid" role="list" aria-label="Progreso de sellos"></div>
+
+          <div class="vip-card-foot">
+            <span id="vip-status-text">Te faltan 3 compras para tu café gratis</span>
+            <span class="vip-reward-tag">Premio: 1 Café Gratis</span>
+          </div>
+        </div>
+
+        <div class="loyalty-controls">
+          <button type="button" id="btn-add-stamp" class="btn-primary-gold">
+            + Simular sello en caja
+          </button>
+          <button type="button" id="btn-redeem-reward" class="btn-redeem" disabled>
+            Canjear Café Gratis
+          </button>
+          <button type="button" id="btn-reset-stamps" class="btn-ghost-muted">
+            Reiniciar demo
+          </button>
+        </div>
+
+        <aside class="owner-pitch-box">
+          <h3>¿Cómo funciona en tu local?</h3>
+          <ul>
+            <li><strong>1. En mesa o caja:</strong> El cliente escanea el QR y abre su tarjeta directo en el celular.</li>
+            <li><strong>2. Sello rápido:</strong> Con cada Pan con Chicharrón o Combo suma 1 sello en 3 segundos.</li>
+            <li><strong>3. Recompra segura:</strong> Al llegar a 5 sellos vuelve por su café gratis y suele pedir otro sánguche.</li>
+          </ul>
+        </aside>
+      </section>
+    </main>
+
+    <!-- Botón flotante visible -->
+    <button type="button" id="fab-fideliza" class="fab-fideliza" aria-label="Abrir Mi Tarjeta de Cliente" hidden>
+      <span class="fab-icon" aria-hidden="true">★</span>
+      <span class="fab-label">Mi Tarjeta de Cliente</span>
+      <span class="fab-count" id="fab-count">2/5</span>
+    </button>
+
+    <!-- Barra de navegación inferior fija -->
+    <nav id="bottom-nav" class="bottom-nav" aria-label="Navegación principal">
+      <button type="button" class="nav-tab is-active" data-view="carta">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+        </svg>
+        <span>Carta</span>
+      </button>
+      <button type="button" class="nav-tab" data-view="tarjeta" hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+          <line x1="2" y1="10" x2="22" y2="10"></line>
+        </svg>
+        <span>Mi Tarjeta</span>
+      </button>
+      <button type="button" class="nav-tab nav-tab-center-wrap" id="btn-nav-cart">
+        <span class="nav-tab-center" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+        </span>
+        <span>Pedir (<span id="nav-cart-count">0</span>)</span>
+      </button>
+      <button type="button" class="nav-tab" id="btn-nav-location">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+          <circle cx="12" cy="10" r="3"></circle>
+        </svg>
+        <span>Local</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL: PEDIDO WHATSAPP -->
+  <div id="modal-cart" class="modal-backdrop" hidden>
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modal-cart-title">
+      <div class="modal-head">
+        <h3 id="modal-cart-title">Tu Pedido Mardonio</h3>
+        <button type="button" class="modal-close" data-close-modal="modal-cart" aria-label="Cerrar">&times;</button>
+      </div>
+      <div id="cart-items-list" class="cart-items-list"></div>
+      <div id="cart-checkout-fields"></div>
+      <div class="cart-summary">
+        <div class="cart-total-row">
+          <span>Total estimado</span>
+          <strong id="cart-total-amount">S/ 0.00</strong>
+        </div>
+        <div class="cart-actions">
+          <button type="button" id="btn-send-wa-order" class="btn-primary-wa">
+            Enviar Pedido por WhatsApp
+          </button>
+          <button type="button" id="btn-clear-cart" class="btn-ghost-muted">
+            Vaciar pedido
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PERSONALIZAR PRODUCTO -->
+  <div id="modal-customize" class="modal-backdrop" hidden>
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="customize-item-title">
+      <div class="modal-head">
+        <div>
+          <h3 id="customize-item-title">Personalizar producto</h3>
+          <span id="customize-item-price" class="customize-price-tag">S/ 0.00</span>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modal-customize" aria-label="Cerrar">&times;</button>
+      </div>
+      <div id="customize-groups" class="customize-groups"></div>
+      <label class="field-label" for="input-item-note">Comentario para este plato (opcional)</label>
+      <input
+        type="text"
+        id="input-item-note"
+        class="field-input"
+        placeholder="Ej. Partido en dos, pan bien crocante, etc."
+      />
+      <div class="cart-actions">
+        <button type="button" id="btn-confirm-customize" class="btn-primary-gold">
+          Agregar al pedido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: TÉRMINOS DE PEDIDO -->
+  <div id="modal-terms" class="modal-backdrop" hidden>
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modal-terms-title">
+      <div class="modal-head">
+        <h3 id="modal-terms-title">Términos de Pedido</h3>
+        <button type="button" class="modal-close" data-close-modal="modal-terms" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="legal-copy">
+        <p><strong>1. Carta informativa:</strong> Esta web facilita el armado de tu pedido para enviarlo por WhatsApp. No procesa pagos ni cobros en línea.</p>
+        <p><strong>2. Precios y stock:</strong> Todos los precios están expresados en Soles (S/). Los pedidos quedan sujetos a disponibilidad diaria y confirmación por WhatsApp del local.</p>
+        <p><strong>3. Atención y Libro de Reclamaciones:</strong> Contamos con Libro de Reclamaciones físico a tu disposición en nuestro local: Av. Óscar R. Benavides N.º 2847, Callao.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PRIVACIDAD Y DATOS (LEY N.º 29733) -->
+  <div id="modal-privacy" class="modal-backdrop" hidden>
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modal-privacy-title">
+      <div class="modal-head">
+        <h3 id="modal-privacy-title">Privacidad y Datos</h3>
+        <button type="button" class="modal-close" data-close-modal="modal-privacy" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="legal-copy">
+        <p><strong>1. Cero cookies de rastreo:</strong> Esta carta digital no utiliza cookies publicitarias ni herramientas de seguimiento de terceros.</p>
+        <p><strong>2. Almacenamiento en tu equipo:</strong> Solo usamos memoria local del navegador (<em>localStorage</em>) para conservar tu carrito mientras navegas.</p>
+        <p><strong>3. Uso de tus datos (Ley N.º 29733):</strong> El nombre, mesa o dirección que escribes se envían directamente por WhatsApp al local únicamente para preparar y entregar tu pedido.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CANJE CAFÉ GRATIS -->
+  <div id="modal-redeem" class="modal-backdrop" hidden>
+    <div class="modal-sheet modal-sheet-center" role="dialog" aria-modal="true" aria-labelledby="modal-redeem-title">
+      <div class="modal-head">
+        <h3 id="modal-redeem-title">Premio Desbloqueado</h3>
+        <button type="button" class="modal-close" data-close-modal="modal-redeem" aria-label="Cerrar">&times;</button>
+      </div>
+      <p class="redeem-subtitle">Muestra este código en caja para recibir tu <strong>Café Pasado Gratis</strong>.</p>
+      <div id="redeem-qr-box" class="redeem-qr-box"></div>
+      <div class="redeem-code-pill" id="redeem-code-text">MRD-2026</div>
+      <button type="button" id="btn-confirm-redeem" class="btn-primary-gold">
+        Marcar como canjeado
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL: CONFIGURACIÓN RÁPIDA DE WHATSAPP -->
+  <div id="modal-config" class="modal-backdrop" hidden>
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modal-config-title">
+      <div class="modal-head">
+        <h3 id="modal-config-title">Ajuste Rápido del Local</h3>
+        <button type="button" class="modal-close" data-close-modal="modal-config" aria-label="Cerrar">&times;</button>
+      </div>
+      <p class="config-hint">Ingresa el celular real del dueño (9 dígitos o con 51) para que los botones abran su WhatsApp en vivo.</p>
+      <label class="field-label" for="input-wa-phone">WhatsApp de pedidos</label>
+      <input type="tel" id="input-wa-phone" class="field-input" placeholder="Ej. 51987654321" />
+      <div class="cart-actions">
+        <button type="button" id="btn-save-config" class="btn-primary-gold">Guardar número</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="./scripts/app.js"></script>
+</body>
+</html>

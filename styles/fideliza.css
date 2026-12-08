@@ -1,0 +1,240 @@
+/* Módulo FidelizaCard - Estética Verde Mate & Crema */
+
+.loyalty-intro {
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.loyalty-pill {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  color: var(--gold-bright);
+  background: var(--tint-soft);
+  border: 1px solid var(--border-gold);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.loyalty-heading {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.26rem;
+  line-height: 1.2;
+  color: var(--cream);
+}
+
+.loyalty-sub {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.vip-card {
+  background: linear-gradient(145deg, #22382c 0%, #16261d 52%, #101c15 100%);
+  border: 1.5px solid var(--border-gold);
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.52);
+  margin-bottom: 14px;
+  position: relative;
+  overflow: hidden;
+}
+
+.vip-card.is-complete {
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 22px rgba(230, 216, 190, 0.22);
+}
+
+.vip-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.vip-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.vip-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--on-dark);
+}
+
+.vip-name {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--on-dark);
+  font-size: 1rem;
+}
+
+.vip-tier {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--on-dark-muted);
+  opacity: 0.9;
+}
+
+.vip-counter {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--on-dark);
+  background: rgba(16, 28, 21, 0.72);
+  border: 1px solid rgba(247, 241, 227, 0.28);
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+
+.stamps-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.stamp-slot {
+  aspect-ratio: 1 / 1;
+  border-radius: 14px;
+  border: 1.5px dashed rgba(230, 216, 190, 0.3);
+  background: rgba(16, 28, 21, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: rgba(251, 243, 228, 0.45);
+  font-size: 0.7rem;
+  font-weight: 700;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.stamp-slot.is-stamped {
+  border-style: solid;
+  border-color: rgba(247, 241, 227, 0.65);
+  background: radial-gradient(circle at 30% 30%, var(--crimson) 0%, var(--crimson-dark) 85%);
+  color: var(--on-dark);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+  animation: stampPop 0.32s cubic-bezier(0.22, 1.28, 0.36, 1);
+}
+
+@keyframes stampPop {
+  0% {
+    transform: scale(1.35) rotate(-8deg);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+.stamp-num {
+  font-size: 0.62rem;
+  opacity: 0.85;
+}
+
+.vip-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 10px;
+  border-top: 1px solid rgba(230, 216, 190, 0.18);
+  font-size: 0.78rem;
+  color: var(--on-dark-muted);
+}
+
+.vip-reward-tag {
+  color: var(--on-dark);
+  font-weight: 700;
+}
+
+.loyalty-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.btn-redeem {
+  background: linear-gradient(135deg, var(--crimson) 0%, var(--crimson-dark) 100%);
+  color: var(--on-dark);
+  border: 1.5px solid rgba(247, 241, 227, 0.45);
+}
+
+.btn-redeem:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  border-color: rgba(230, 216, 190, 0.22);
+}
+
+.owner-pitch-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border-gold);
+  border-radius: 16px;
+  padding: 14px;
+}
+
+.owner-pitch-box h3 {
+  margin: 0 0 8px;
+  font-size: 0.96rem;
+  color: var(--gold-bright);
+}
+
+.owner-pitch-box ul {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.owner-pitch-box strong {
+  color: var(--cream);
+}
+
+/* Modal canje */
+.redeem-subtitle {
+  margin: 0 0 12px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.redeem-qr-box {
+  width: 168px;
+  height: 168px;
+  margin: 0 auto 12px;
+  padding: 10px;
+  background: #ffffff;
+  border-radius: 16px;
+  border: 3px solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.redeem-code-pill {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--crimson-dark);
+  border: 1px solid rgba(247, 241, 227, 0.4);
+  color: var(--on-dark);
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}

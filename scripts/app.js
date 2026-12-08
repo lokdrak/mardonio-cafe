@@ -20,6 +20,7 @@ import {
 } from "./modules/catalog-renderer.js";
 import { createCartUI } from "./modules/cart-ui.js";
 import { createCustomizeModal } from "./modules/customize-modal.js";
+import { initUpdateChecker } from "./services/update-checker.js";
 import { getTableFromUrl, normalizeWaPhone } from "./utils/formatters.js";
 
 const WA_DEMO_STORAGE_KEY = "mardonio_wa_phone_v1";
@@ -222,6 +223,7 @@ function initThemeToggle() {
 }
 
 function initApp() {
+  initUpdateChecker();
   initThemeToggle();
   const initialTable = getTableFromUrl(STORE_CONFIG.tableCount);
   const store = createCartStore({
@@ -373,6 +375,22 @@ function initApp() {
       switchView("carta");
     }
     document.getElementById("location-card")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  const desktopNavButtons = document.querySelectorAll("[data-desktop-nav]");
+  desktopNavButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      desktopNavButtons.forEach((item) => item.classList.toggle("is-active", item === btn));
+      if (btn.dataset.desktopNav === "local") {
+        if (appState.activeView !== "carta") {
+          switchView("carta");
+        }
+        document.getElementById("location-card")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        switchView("carta");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
   });
 
   if (FEATURES.allowDemoConfig) {

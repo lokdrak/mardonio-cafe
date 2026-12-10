@@ -25,7 +25,7 @@ export const STORE_CONFIG = {
   mapEmbedUrl:
     "https://www.google.com/maps?q=Av.+Oscar+R.+Benavides+2847,+Callao,+Peru&output=embed",
   // Pega aquí el enlace directo de reseñas de Google Business (ej. https://g.page/r/.../review)
-  googleReviewUrl: "",
+  googleReviewUrl: "https://g.page/r/CVmR3dOUc6a7ECE/review",
   // Pega aquí el link CSV publicado de Google Sheets (columnas: id,precio,disponible)
   googleSheetsCsvUrl: "",
   // Formato internacional sin "+" (Perú: 51 + 9 dígitos)

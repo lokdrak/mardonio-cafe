@@ -1,4 +1,4 @@
-export const APP_VERSION = "2026.12.08.1";
+export const APP_VERSION = "2026.12.10.1";
 
 const VERSION_STORAGE_KEY = "mardonio_app_version_v1";
 const RELOAD_GUARD_KEY = "mardonio_reloaded_version_v1";

@@ -15,13 +15,9 @@
 
 /* Teléfonos muy compactos */
 @media (max-width: 360px) {
-  .cat-circle-icon {
-    width: 46px;
-    height: 46px;
-  }
-
-  .cat-circle-label {
-    font-size: 0.68rem;
+  .category-chip {
+    padding: 7px 12px;
+    font-size: 0.8rem;
   }
 }
 
@@ -90,19 +86,10 @@
   }
 
   .category-chips {
-    justify-content: center;
-    gap: 22px;
-    padding: 4px 4px 14px;
-    margin-bottom: 16px;
-  }
-
-  .cat-circle-icon {
-    width: 56px;
-    height: 56px;
-  }
-
-  .cat-circle-label {
-    font-size: 0.78rem;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 4px 2px 14px;
+    margin-bottom: 14px;
   }
 
   .menu-list {
@@ -169,26 +156,20 @@
     max-width: 420px;
     bottom: 14px;
     border-radius: 999px;
-    border: 1px solid var(--border-gold);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-float);
     padding: 6px 14px;
-  }
-
-  .nav-tab-center {
-    margin-top: -18px;
-    width: 48px;
-    height: 48px;
   }
 
   .modal-backdrop {
     align-items: center;
-    padding: 24px;
+    padding: 16px;
   }
 
   .modal-sheet {
-    max-width: 520px;
-    border-radius: 22px;
-    padding: 22px;
+    max-width: 480px;
+    border-radius: 20px;
+    padding: 18px;
   }
 
   #view-tarjeta .loyalty-intro,
@@ -243,26 +224,31 @@
   .topbar-desktop-nav {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 4px;
     order: 2;
     margin-left: auto;
+    background: var(--tint-soft);
+    padding: 4px;
+    border-radius: 12px;
+    border: 1px solid var(--border-subtle);
   }
 
   .desktop-nav-btn {
-    padding: 8px 16px;
-    border-radius: 999px;
-    border: 1px solid transparent;
+    padding: 7px 14px;
+    border-radius: 9px;
+    border: none;
     background: transparent;
-    color: var(--topbar-text);
-    font-size: 0.9rem;
+    color: var(--topbar-muted);
+    font-size: 0.86rem;
     font-weight: 600;
     cursor: pointer;
-    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
   }
 
   .desktop-nav-btn.is-active {
-    background: var(--tint-soft);
-    border-color: var(--border-gold);
+    background: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+    box-shadow: var(--shadow-sm);
   }
 
   #btn-toggle-theme {
@@ -302,6 +288,10 @@
 
   .bottom-nav {
     display: none;
+  }
+
+  .toast-container {
+    bottom: 20px;
   }
 
   .main-content {
@@ -348,9 +338,9 @@
     box-shadow: 0 10px 26px rgba(22, 66, 44, 0.11);
   }
 
-  .cat-circle-btn:hover .cat-circle-icon {
-    transform: translateY(-2px);
-    border-color: var(--gold);
+  .category-chip:hover {
+    color: var(--cream);
+    border-color: var(--border-gold);
   }
 
   .social-card-btn:hover,

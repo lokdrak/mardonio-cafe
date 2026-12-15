@@ -20,14 +20,14 @@
   />
   <link rel="icon" type="image/webp" href="./assets/logo-mardonio-oficial.webp" />
   <link rel="apple-touch-icon" href="./assets/icon-192.png" />
-  <link rel="manifest" href="./manifest.webmanifest?v=2026.12.10.1" />
+  <link rel="manifest" href="./manifest.webmanifest?v=2026.12.14.2" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>Mardonio Chicharronería Café | Carta Digital &amp; Club</title>
-  <link rel="stylesheet" href="./styles/theme.css?v=2026.12.10.1" />
-  <link rel="stylesheet" href="./styles/carta-modals.css?v=2026.12.10.1" />
-  <link rel="stylesheet" href="./styles/checkout.css?v=2026.12.10.1" />
-  <link rel="stylesheet" href="./styles/fideliza.css?v=2026.12.10.1" />
-  <link rel="stylesheet" href="./styles/responsive.css?v=2026.12.10.1" />
+  <link rel="stylesheet" href="./styles/theme.css?v=2026.12.14.2" />
+  <link rel="stylesheet" href="./styles/carta-modals.css?v=2026.12.14.2" />
+  <link rel="stylesheet" href="./styles/checkout.css?v=2026.12.14.2" />
+  <link rel="stylesheet" href="./styles/fideliza.css?v=2026.12.14.2" />
+  <link rel="stylesheet" href="./styles/responsive.css?v=2026.12.14.2" />
 </head>
 <body>
   <div class="app-shell">
@@ -127,6 +127,13 @@
             aria-label="Buscar en la carta"
             autocomplete="off"
           />
+          <button
+            type="button"
+            id="btn-clear-search"
+            class="search-clear-btn"
+            aria-label="Limpiar búsqueda"
+            hidden
+          >&times;</button>
         </div>
 
         <!-- Hero editorial sobre fotografía -->
@@ -324,15 +331,16 @@
         </svg>
         <span>Mi Tarjeta</span>
       </button>
-      <button type="button" class="nav-tab nav-tab-center-wrap" id="btn-nav-cart">
-        <span class="nav-tab-center" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <button type="button" class="nav-tab" id="btn-nav-cart">
+        <span class="nav-tab-icon-wrap" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
             <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <path d="M16 10a4 4 0 0 1-8 0"></path>
           </svg>
+          <span class="nav-cart-badge" id="nav-cart-count">0</span>
         </span>
-        <span>Pedir (<span id="nav-cart-count">0</span>)</span>
+        <span>Pedido</span>
       </button>
       <button type="button" class="nav-tab" id="btn-nav-location">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -366,6 +374,32 @@
             Vaciar pedido
           </button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: QR PARA MOZO EN MESA -->
+  <div id="modal-order-qr" class="modal-backdrop" hidden>
+    <div class="modal-sheet modal-sheet-center" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+      <div class="modal-head">
+        <div class="qr-head-left">
+          <span class="qr-table-pill" id="qr-modal-table">MESA 1</span>
+          <h3 id="qr-modal-title">Tu código QR de pedido</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modal-order-qr" aria-label="Cerrar">&times;</button>
+      </div>
+      <p class="qr-guide-note">
+        Muestra esta pantalla al mozo. Si otra persona de tu mesa pidió aparte, también puede mostrar su QR.
+      </p>
+      <div id="qr-svg-container" class="qr-order-box" aria-label="Código QR del pedido"></div>
+      <div id="qr-order-summary" class="qr-summary-list"></div>
+      <div class="cart-total-row">
+        <span>Total estimado</span>
+        <strong id="qr-order-total">S/ 0.00</strong>
+      </div>
+      <div class="cart-actions">
+        <button type="button" id="btn-qr-done" class="btn-primary-gold">Listo, ya lo escaneó</button>
+        <button type="button" id="btn-qr-edit" class="btn-ghost-muted">Modificar pedido</button>
       </div>
     </div>
   </div>
@@ -460,6 +494,6 @@
 
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <script type="module" src="./scripts/app.js?v=2026.12.10.1"></script>
+  <script type="module" src="./scripts/app.js?v=2026.12.14.2"></script>
 </body>
 </html>

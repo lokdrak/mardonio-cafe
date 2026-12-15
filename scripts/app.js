@@ -20,6 +20,7 @@ import {
 } from "./modules/catalog-renderer.js";
 import { createCartUI } from "./modules/cart-ui.js";
 import { createCustomizeModal } from "./modules/customize-modal.js";
+import { createQrOrderModal } from "./modules/qr-order-modal.js";
 import { initUpdateChecker } from "./services/update-checker.js";
 import { getTableFromUrl, normalizeWaPhone } from "./utils/formatters.js";
 
@@ -267,12 +268,22 @@ function initApp() {
     onToast: showToast,
   });
 
+  const qrOrderModal = createQrOrderModal({
+    currencySymbol: STORE_CONFIG.currencySymbol,
+    onEditOrder: () => openModal("modal-cart"),
+    onDone: () => showToast("¡Pedido listo para el mozo!"),
+  });
+
   const cartUI = createCartUI({
     store,
     config: STORE_CONFIG,
     onToast: showToast,
     getPhone: () => appState.whatsappPhone,
     onEditLine: (lineKey) => customizeModal.openForEdit(lineKey),
+    onShowQrOrder: (snapshot) => {
+      closeModal("modal-cart");
+      qrOrderModal.open(snapshot);
+    },
   });
 
   store.subscribe((snapshot) => {
@@ -283,8 +294,24 @@ function initApp() {
 
   syncTopbarCartCount(store.getSnapshot().totalQty);
 
-  document.getElementById("input-menu-search")?.addEventListener("input", (e) => {
+  const searchInputEl = document.getElementById("input-menu-search");
+  const clearSearchBtnEl = document.getElementById("btn-clear-search");
+
+  searchInputEl?.addEventListener("input", (e) => {
     appState.searchQuery = e.target.value || "";
+    if (clearSearchBtnEl) {
+      clearSearchBtnEl.hidden = !appState.searchQuery.trim();
+    }
+    renderCatalog();
+  });
+
+  clearSearchBtnEl?.addEventListener("click", () => {
+    appState.searchQuery = "";
+    if (searchInputEl) {
+      searchInputEl.value = "";
+      searchInputEl.focus();
+    }
+    clearSearchBtnEl.hidden = true;
     renderCatalog();
   });
 

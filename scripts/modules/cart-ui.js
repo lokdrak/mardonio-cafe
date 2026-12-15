@@ -14,7 +14,7 @@ const ORDER_MODES = [
   { id: "delivery", label: "Delivery" },
 ];
 
-export function createCartUI({ store, config, onToast, getPhone, onEditLine }) {
+export function createCartUI({ store, config, onToast, getPhone, onEditLine, onShowQrOrder }) {
   const navCountEl = document.getElementById("nav-cart-count");
   const tableBannerEl = document.getElementById("table-banner");
   const itemsListEl = document.getElementById("cart-items-list");
@@ -31,10 +31,15 @@ export function createCartUI({ store, config, onToast, getPhone, onEditLine }) {
       const { mode, tableNumber } = snapshot.orderMeta;
       if (mode === "table" && tableNumber) {
         tableBannerEl.hidden = false;
-        tableBannerEl.textContent = `Estás pidiendo desde Mesa ${tableNumber}`;
+        tableBannerEl.textContent = `Mesa ${tableNumber} · Arma tu pedido aquí y muestra el QR al mozo`;
       } else {
         tableBannerEl.hidden = true;
       }
+    }
+    if (sendBtnEl) {
+      const isTableMode = snapshot.orderMeta.mode === "table";
+      sendBtnEl.textContent = isTableMode ? "Mostrar QR al mozo" : "Enviar Pedido por WhatsApp";
+      sendBtnEl.className = isTableMode ? "btn-primary-gold" : "btn-primary-wa";
     }
   }
 
@@ -258,6 +263,11 @@ export function createCartUI({ store, config, onToast, getPhone, onEditLine }) {
         if (validation.field === "address") {
           document.getElementById("input-delivery-address")?.focus();
         }
+        return;
+      }
+
+      if (snapshot.orderMeta.mode === "table" && typeof onShowQrOrder === "function") {
+        onShowQrOrder(snapshot);
         return;
       }
 

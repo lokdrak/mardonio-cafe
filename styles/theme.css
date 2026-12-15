@@ -4,14 +4,15 @@
   --bg-slate-soft: #ffffff;
   --bg-card: #ffffff;
   --bg-card-alt: #fcf9f5;
-  --topbar-bg: rgba(250, 246, 240, 0.94);
+  --topbar-bg: rgba(250, 246, 240, 0.92);
   --topbar-text: #16422c;
   --topbar-muted: #6c7770;
   --topbar-btn-bg: transparent;
   --topbar-btn-border: transparent;
   --topbar-shadow: none;
-  --bottom-nav-bg: #ffffff;
+  --bottom-nav-bg: rgba(250, 246, 240, 0.96);
   --toast-bg: #16422c;
+  --toast-text: #faf6f0;
   --wood-dark: #2a1c1a;
   --wood-warm: #422624;
   --gold: #26593e;
@@ -27,13 +28,18 @@
   --wa-green: #1f9d55;
   --wa-green-dark: #167c41;
   --wa-text: #ffffff;
-  --border-gold: rgba(22, 66, 44, 0.1);
-  --border-subtle: rgba(22, 66, 44, 0.07);
-  --tint-soft: rgba(22, 66, 44, 0.07);
+  --border-gold: rgba(22, 66, 44, 0.14);
+  --border-subtle: rgba(22, 66, 44, 0.08);
+  --tint-soft: rgba(22, 66, 44, 0.06);
   --tint-hover: rgba(22, 66, 44, 0.12);
   --btn-primary-bg: linear-gradient(135deg, #1d5237 0%, #143b27 100%);
   --btn-primary-text: #faf6f0;
-  --shadow-card: 0 6px 20px rgba(22, 66, 44, 0.07);
+  --shadow-sm: 0 2px 8px rgba(22, 66, 44, 0.05);
+  --shadow-card: 0 6px 24px rgba(22, 66, 44, 0.06);
+  --shadow-float: 0 14px 36px rgba(22, 66, 44, 0.14);
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
   --font-display: Georgia, "Times New Roman", serif;
   --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
@@ -44,32 +50,35 @@
   --bg-slate-soft: #15281e;
   --bg-card: #182e22;
   --bg-card-alt: #13251b;
-  --topbar-bg: rgba(15, 30, 22, 0.94);
+  --topbar-bg: rgba(15, 30, 22, 0.92);
   --topbar-text: #f7f1e3;
   --topbar-muted: #9eb0a5;
   --topbar-btn-bg: transparent;
   --topbar-btn-border: transparent;
   --topbar-shadow: none;
-  --bottom-nav-bg: #15281e;
+  --bottom-nav-bg: rgba(15, 30, 22, 0.96);
   --toast-bg: #1e3a2b;
+  --toast-text: #f7f1e3;
   --gold: #d6c5a7;
   --gold-bright: #f2e8d5;
   --gold-deep: #b39f7d;
   --brass: #d4b072;
-  --crimson: #7d282c;
-  --crimson-dark: #5c1b1f;
+  --crimson: #c24141;
+  --crimson-dark: #8c2d2d;
   --cream: #f7f1e3;
   --muted: #a6b5ac;
   --wa-green: #25d366;
   --wa-green-dark: #189e4b;
   --wa-text: #062110;
-  --border-gold: rgba(242, 232, 213, 0.14);
+  --border-gold: rgba(242, 232, 213, 0.16);
   --border-subtle: rgba(242, 232, 213, 0.08);
-  --tint-soft: rgba(242, 232, 213, 0.1);
+  --tint-soft: rgba(242, 232, 213, 0.09);
   --tint-hover: rgba(242, 232, 213, 0.16);
   --btn-primary-bg: linear-gradient(135deg, #f2e8d5 0%, #d6c5a7 100%);
   --btn-primary-text: #0f1e16;
-  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.22);
+  --shadow-card: 0 8px 26px rgba(0, 0, 0, 0.32);
+  --shadow-float: 0 16px 40px rgba(0, 0, 0, 0.45);
 }
 
 *,
@@ -89,6 +98,7 @@ body {
   background-color: var(--bg-outer);
   color: var(--cream);
   font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
   line-height: 1.45;
   transition: background-color 0.2s ease, color 0.2s ease;
@@ -109,7 +119,7 @@ input {
   position: relative;
 }
 
-/* Topbar editorial centrada */
+/* Topbar editorial minimalista */
 .topbar {
   position: sticky;
   top: 0;
@@ -117,9 +127,12 @@ input {
   display: grid;
   grid-template-columns: 44px 1fr 44px;
   align-items: center;
-  padding: 12px 16px 8px;
+  min-height: 60px;
+  padding: 8px 16px;
   background: var(--topbar-bg);
-  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 .topbar-actions {
@@ -170,16 +183,17 @@ input {
 
 .topbar-cart-badge {
   position: absolute;
-  top: 3px;
-  right: 2px;
-  min-width: 16px;
-  height: 16px;
+  top: -3px;
+  right: -3px;
+  min-width: 17px;
+  height: 17px;
   padding: 0 4px;
   border-radius: 999px;
-  background: #16422c;
-  color: #faf6f0;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
   font-size: 0.64rem;
   font-weight: 800;
+  font-variant-numeric: tabular-nums;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -188,22 +202,22 @@ input {
 .icon-pill-btn {
   width: 38px;
   height: 38px;
-  border-radius: 12px;
-  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
   background: var(--bg-card);
-  color: var(--gold);
+  color: var(--topbar-text);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: transform 0.15s ease, background 0.15s ease;
+  transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .topbar-icon-btn {
-  background: transparent;
-  border-color: transparent;
+  background: var(--bg-card);
+  border-color: var(--border-subtle);
   color: var(--topbar-text);
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
 }
 
 /* Barra de búsqueda pill */
@@ -214,7 +228,7 @@ input {
 
 .search-icon {
   position: absolute;
-  left: 16px;
+  left: 14px;
   top: 50%;
   transform: translateY(-50%);
   color: var(--muted);
@@ -223,18 +237,43 @@ input {
 
 .search-input {
   width: 100%;
-  padding: 11px 16px 11px 42px;
-  border-radius: 999px;
+  min-height: 42px;
+  padding: 10px 40px 10px 40px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
   background: var(--bg-card);
   color: var(--cream);
-  font-size: 0.88rem;
-  box-shadow: 0 3px 12px rgba(22, 66, 44, 0.05);
+  font-size: 0.9rem;
+  box-shadow: var(--shadow-sm);
   outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.search-input:focus {
+  border-color: var(--border-gold);
 }
 
 .search-input::placeholder {
   color: var(--muted);
+}
+
+.search-clear-btn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: none;
+  background: var(--tint-soft);
+  color: var(--cream);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .icon-pill-btn:active {
@@ -263,9 +302,10 @@ input {
 /* Hero Card Editorial sobre fotografía */
 .hero-card {
   position: relative;
-  min-height: 215px;
-  border-radius: 22px;
+  min-height: 210px;
+  border-radius: 20px;
   overflow: hidden;
+  border: 1px solid var(--border-subtle);
   box-shadow: var(--shadow-card);
   margin-bottom: 18px;
   background: #14221a;

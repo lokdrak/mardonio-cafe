@@ -66,12 +66,14 @@ export function createCartStore({ menuItems, defaultPayment = "Efectivo", initia
     items: validSavedItems.map((entry) => {
       const options = normalizeOptions(entry.options);
       const note = String(entry.note || "").trim();
+      const extraPrice = Math.max(0, Number(entry.extraPrice) || 0);
       return {
         lineKey: entry.lineKey || buildLineKey(entry.id, options, note),
         id: entry.id,
         qty: Math.floor(Number(entry.qty)),
         options,
         note,
+        extraPrice,
       };
     }),
     orderMeta: {
@@ -99,13 +101,17 @@ export function createCartStore({ menuItems, defaultPayment = "Efectivo", initia
     if (!product || product.available === false) {
       return null;
     }
+    const extraPrice = Math.max(0, Number(entry.extraPrice) || 0);
+    const unitPrice = product.price + extraPrice;
     return {
       ...product,
       lineKey: entry.lineKey,
       qty: entry.qty,
       options: [...entry.options],
       note: entry.note,
-      subtotal: product.price * entry.qty,
+      extraPrice,
+      unitPrice,
+      subtotal: unitPrice * entry.qty,
     };
   }
 
@@ -143,13 +149,14 @@ export function createCartStore({ menuItems, defaultPayment = "Efectivo", initia
     };
   }
 
-  function addItem(itemId, { options = [], note = "" } = {}) {
+  function addItem(itemId, { options = [], note = "", extraPrice = 0 } = {}) {
     const product = catalogById.get(itemId);
     if (!product || product.available === false) {
       return null;
     }
     const cleanOptions = normalizeOptions(options);
     const cleanNote = String(note || "").trim();
+    const safeExtraPrice = Math.max(0, Number(extraPrice) || 0);
     const lineKey = buildLineKey(itemId, cleanOptions, cleanNote);
 
     const existing = state.items.find((entry) => entry.lineKey === lineKey);
@@ -162,6 +169,7 @@ export function createCartStore({ menuItems, defaultPayment = "Efectivo", initia
         qty: 1,
         options: cleanOptions,
         note: cleanNote,
+        extraPrice: safeExtraPrice,
       });
     }
     persistAndNotify();
@@ -189,7 +197,7 @@ export function createCartStore({ menuItems, defaultPayment = "Efectivo", initia
     }
   }
 
-  function updateLineCustomization(oldLineKey, { options = [], note = "" } = {}) {
+  function updateLineCustomization(oldLineKey, { options = [], note = "", extraPrice = 0 } = {}) {
     const idx = state.items.findIndex((entry) => entry.lineKey === oldLineKey);
     if (idx === -1) {
       return null;
@@ -197,11 +205,13 @@ export function createCartStore({ menuItems, defaultPayment = "Efectivo", initia
     const current = state.items[idx];
     const cleanOptions = normalizeOptions(options);
     const cleanNote = String(note || "").trim();
+    const safeExtraPrice = Math.max(0, Number(extraPrice) || 0);
     const newLineKey = buildLineKey(current.id, cleanOptions, cleanNote);
 
     if (newLineKey === oldLineKey) {
       current.options = cleanOptions;
       current.note = cleanNote;
+      current.extraPrice = safeExtraPrice;
       persistAndNotify();
       return current;
     }
@@ -220,6 +230,7 @@ export function createCartStore({ menuItems, defaultPayment = "Efectivo", initia
     current.lineKey = newLineKey;
     current.options = cleanOptions;
     current.note = cleanNote;
+    current.extraPrice = safeExtraPrice;
     persistAndNotify();
     return current;
   }

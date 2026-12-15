@@ -40,17 +40,6 @@
   flex-wrap: wrap;
 }
 
-.btn-customize-item {
-  border: 1px solid var(--border-gold);
-  background: var(--tint-soft);
-  color: var(--gold-bright);
-  padding: 3px 9px;
-  border-radius: 999px;
-  font-size: 0.72rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
 .menu-item-card.is-unavailable {
   opacity: 0.55;
 }

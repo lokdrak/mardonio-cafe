@@ -325,12 +325,6 @@ function initApp() {
   });
 
   menuContainer?.addEventListener("click", (e) => {
-    const customizeBtn = e.target.closest("[data-customize-id]");
-    if (customizeBtn) {
-      customizeModal.openForNew(customizeBtn.dataset.customizeId);
-      return;
-    }
-
     const addBtn = e.target.closest("[data-add-id]");
     if (addBtn) {
       const added = store.addItem(addBtn.dataset.addId);
@@ -343,6 +337,26 @@ function initApp() {
     const decBtn = e.target.closest("[data-dec-item]");
     if (decBtn) {
       store.decrementItem(decBtn.dataset.decItem);
+      return;
+    }
+
+    const card = e.target.closest("[data-card-item]");
+    if (card) {
+      customizeModal.openForNew(card.dataset.cardItem);
+    }
+  });
+
+  menuContainer?.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") {
+      return;
+    }
+    if (e.target.closest("button")) {
+      return;
+    }
+    const card = e.target.closest("[data-card-item]");
+    if (card) {
+      e.preventDefault();
+      customizeModal.openForNew(card.dataset.cardItem);
     }
   });
 

@@ -108,7 +108,6 @@ export const MENU_CATEGORIES = [
   { id: "kilos", label: "Por Kilo / ½ Kg" },
   { id: "cafes", label: "Cafés" },
   { id: "jugos", label: "Jugos y Frozen" },
-  { id: "adicionales", label: "Adicionales" },
 ];
 
 export const MENU_ITEMS = [
@@ -248,9 +247,24 @@ export const MENU_ITEMS = [
     price: 20.0, tag: "Especial", featured: false, image: "", available: true, optionGroup: "jugos",
   },
   {
+    id: "maracuya-medio-litro", category: "jugos", name: "Maracuyá (1/2 Litro)",
+    description: "Refrescante bebida natural de maracuyá en presentación de medio litro.",
+    price: 8.0, tag: "", featured: false, image: "", available: true, optionGroup: "jugos",
+  },
+  {
+    id: "maracuya-1l", category: "jugos", name: "Maracuyá (1 Litro)",
+    description: "Botella de 1 litro de refrescante bebida natural de maracuyá.",
+    price: 15.0, tag: "", featured: false, image: "", available: true, optionGroup: "jugos",
+  },
+  {
+    id: "frozen-maracuya-medio-litro", category: "jugos", name: "Frozen de Maracuyá (1/2 Litro)",
+    description: "Medio litro de frozen refrescante de maracuyá.",
+    price: 12.0, tag: "Frozen", featured: false, image: "", available: true, optionGroup: "frozen",
+  },
+  {
     id: "frozen-maracuya-1l", category: "jugos", name: "Frozen de Maracuyá (1 Litro)",
     description: "Botella de 1 litro de frozen refrescante de maracuyá.",
-    price: 20.0, tag: "Frozen", featured: false, image: "", available: true, optionGroup: "frozen",
+    price: 19.0, tag: "Frozen", featured: false, image: "", available: true, optionGroup: "frozen",
   },
   {
     id: "te-helado", category: "jugos", name: "Té Helado",
@@ -261,20 +275,5 @@ export const MENU_ITEMS = [
     id: "te-frozen", category: "jugos", name: "Té Frozen",
     description: "Bebida granizada refrescante de té.",
     price: 12.0, tag: "Frozen", featured: false, image: "", available: true, optionGroup: "frozen",
-  },
-  {
-    id: "extra-salsa-criolla", category: "adicionales", name: "Cebolla / Salsa criolla",
-    description: "Porción adicional de cebolla y salsa criolla fresca.",
-    price: 2.0, tag: "", featured: false, image: "", available: true, optionGroup: "",
-  },
-  {
-    id: "taper-para-llevar", category: "adicionales", name: "Táper para llevar",
-    description: "Envase táper descartable para llevar.",
-    price: 2.0, tag: "", featured: false, image: "", available: true, optionGroup: "",
-  },
-  {
-    id: "vaso-para-llevar", category: "adicionales", name: "Vaso para llevar",
-    description: "Vaso descartable con tapa para llevar.",
-    price: 2.0, tag: "", featured: false, image: "", available: true, optionGroup: "",
   },
 ];

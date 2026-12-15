@@ -170,7 +170,6 @@ const CATEGORY_ICONS = {
   kilos: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h12l1.5 10h-15L6 10z"></path><path d="M9 10V7a3 3 0 0 1 6 0v3"></path></svg>`,
   cafes: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>`,
   jugos: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10l-1.2 12H8.2L7 8z"></path><path d="M5 8h14"></path><path d="M12 8V3l4-1"></path></svg>`,
-  adicionales: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>`,
 };
 
 function normalizeSearchText(text) {
@@ -259,12 +258,12 @@ export function renderMenuList(
         `;
       }
 
-      const customizeBtnHtml = isAvailable
-        ? `<button type="button" class="btn-customize-item" data-customize-id="${itemIdAttr}">Personalizar</button>`
+      const cardInteractiveAttrs = isAvailable
+        ? `data-card-item="${itemIdAttr}" role="button" tabindex="0"`
         : "";
 
       return `
-        <article class="menu-item-card ${item.featured ? "is-featured" : ""} ${!isAvailable ? "is-unavailable" : ""}">
+        <article class="menu-item-card ${item.featured ? "is-featured" : ""} ${!isAvailable ? "is-unavailable" : ""}" ${cardInteractiveAttrs}>
           ${thumbHtml}
           <div class="menu-item-info">
             <div class="menu-item-top">
@@ -274,7 +273,6 @@ export function renderMenuList(
             <p class="menu-item-desc">${escapeHtml(item.description)}</p>
             <div class="menu-item-footer">
               <span class="menu-item-price">${formatMoney(item.price, currencySymbol)}</span>
-              ${customizeBtnHtml}
             </div>
           </div>
           ${actionHtml}

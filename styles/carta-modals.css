@@ -90,6 +90,10 @@
   box-shadow: var(--shadow-sm);
 }
 
+.menu-item-card:not(.is-unavailable) {
+  cursor: pointer;
+}
+
 .menu-item-card.is-featured {
   border-color: rgba(22, 66, 44, 0.22);
   background: var(--bg-card);

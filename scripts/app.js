@@ -126,9 +126,6 @@ function applyFeatureFlags() {
     if (fab) {
       fab.hidden = false;
     }
-    if (bottomNav) {
-      bottomNav.classList.remove("is-two-cols");
-    }
   }
 
   if (configBtn) {
@@ -286,8 +283,17 @@ function initApp() {
     },
   });
 
+  let lastCartSig = store
+    .getSnapshot()
+    .items.map((it) => `${it.id}:${it.qty}`)
+    .join("|");
+
   store.subscribe((snapshot) => {
-    renderCatalog();
+    const nextCartSig = snapshot.items.map((it) => `${it.id}:${it.qty}`).join("|");
+    if (nextCartSig !== lastCartSig) {
+      lastCartSig = nextCartSig;
+      renderCatalog();
+    }
     cartUI.render(snapshot);
     syncTopbarCartCount(snapshot.totalQty);
   });
@@ -337,6 +343,10 @@ function initApp() {
     const decBtn = e.target.closest("[data-dec-item]");
     if (decBtn) {
       store.decrementItem(decBtn.dataset.decItem);
+      return;
+    }
+
+    if (e.target.closest(".menu-inline-qty")) {
       return;
     }
 

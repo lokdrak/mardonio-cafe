@@ -221,10 +221,11 @@ export function createCartStore({ menuItems, defaultPayment = "Efectivo", initia
     );
 
     if (duplicateIdx !== -1) {
-      state.items[duplicateIdx].qty += current.qty;
+      const merged = state.items[duplicateIdx];
+      merged.qty += current.qty;
       state.items.splice(idx, 1);
       persistAndNotify();
-      return state.items[duplicateIdx];
+      return merged;
     }
 
     current.lineKey = newLineKey;

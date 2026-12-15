@@ -36,10 +36,16 @@ export function encodeQrOrderPayload(snapshot) {
 }
 
 function buildQrSvg(text) {
-  const qr = qrcode(0, "M");
-  qr.addData(text, "Byte");
-  qr.make();
-  return qr.createSvgTag({ cellSize: 6, margin: 4, scalable: true });
+  for (const level of ["M", "L"]) {
+    try {
+      const qr = qrcode(0, level);
+      qr.addData(text, "Byte");
+      qr.make();
+      return qr.createSvgTag({ cellSize: 6, margin: 4, scalable: true });
+    } catch {
+      if (level === "L") throw new Error("QR capacity exceeded");
+    }
+  }
 }
 
 export function createQrOrderModal({ currencySymbol = "S/", onEditOrder, onDone }) {
@@ -61,8 +67,13 @@ export function createQrOrderModal({ currencySymbol = "S/", onEditOrder, onDone 
     }
 
     if (svgBoxEl) {
-      const payload = encodeQrOrderPayload(snapshot);
-      svgBoxEl.innerHTML = buildQrSvg(payload);
+      try {
+        const payload = encodeQrOrderPayload(snapshot);
+        svgBoxEl.innerHTML = buildQrSvg(payload);
+      } catch {
+        svgBoxEl.innerHTML =
+          '<p class="qr-error-msg">Pedido muy extenso para código QR. Reduce las notas o divide el pedido.</p>';
+      }
     }
 
     if (summaryEl) {

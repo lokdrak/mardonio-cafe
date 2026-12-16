@@ -102,12 +102,12 @@ export const OPTION_PRESETS = {
 };
 
 export const MENU_CATEGORIES = [
-  { id: "todos", label: "Todos" },
-  { id: "promos", label: "Promos" },
-  { id: "sanguches", label: "Sánguches" },
-  { id: "kilos", label: "Por Kilo / ½ Kg" },
-  { id: "cafes", label: "Cafés" },
-  { id: "jugos", label: "Jugos y Frozen" },
+  { id: "todos", label: "Todos", shortLabel: "Todos" },
+  { id: "promos", label: "Promos", shortLabel: "Promos", accent: "promo" },
+  { id: "sanguches", label: "Sánguches", shortLabel: "Sánguches" },
+  { id: "kilos", label: "Por Kilo / ½ Kg", shortLabel: "Por Kilo" },
+  { id: "cafes", label: "Cafés", shortLabel: "Cafés" },
+  { id: "jugos", label: "Jugos y Frozen", shortLabel: "Jugos" },
 ];
 
 export const MENU_ITEMS = [
@@ -119,12 +119,12 @@ export const MENU_ITEMS = [
   {
     id: "pan-chicharron", category: "sanguches", name: "Pan con Chicharrón",
     description: "150 g de chicharrón dorado al punto con camote frito en pan crocante.",
-    price: 20.0, tag: "Favorito", featured: false, image: "", available: true, optionGroup: "sanguche-chicharron",
+    price: 20.0, tag: "Favorito", featured: false, bestseller: true, bestsellerLabel: "Top #1", image: "", available: true, optionGroup: "sanguche-chicharron",
   },
   {
     id: "pan-asado", category: "sanguches", name: "Pan con Asado",
     description: "150 g de asado jugoso en su punto con salsa criolla opcional.",
-    price: 25.0, tag: "", featured: false, image: "", available: true, optionGroup: "sanguche-clasico",
+    price: 25.0, tag: "", featured: false, bestseller: true, bestsellerLabel: "Más pedido", image: "", available: true, optionGroup: "sanguche-clasico",
   },
   {
     id: "pan-jamon-pais", category: "sanguches", name: "Pan con Jamón del País",
@@ -144,7 +144,7 @@ export const MENU_ITEMS = [
   {
     id: "chicharron-medio-kg", category: "kilos", name: "Chicharrón (1/2 Kg)",
     description: "Medio kilo de chicharrón dorado al punto recién salido de paila.",
-    price: 50.0, tag: "", featured: false, image: "", available: true, optionGroup: "",
+    price: 50.0, tag: "", featured: false, bestseller: true, bestsellerLabel: "Para compartir", image: "", available: true, optionGroup: "",
   },
   {
     id: "asado-1kg", category: "kilos", name: "Asado (1 Kg)",
@@ -194,7 +194,7 @@ export const MENU_ITEMS = [
   {
     id: "capuchino", category: "cafes", name: "Capuchino Especialidad",
     description: "Expreso de especialidad con leche vaporizada cremosa.",
-    price: 15.0, tag: "", featured: false, image: "", available: true, optionGroup: "cafe-caliente",
+    price: 15.0, tag: "", featured: false, bestseller: true, bestsellerLabel: "Favorito café", image: "", available: true, optionGroup: "cafe-caliente",
   },
   {
     id: "frappe-cafe-comercial", category: "cafes", name: "Frappe Normal (de café)",
@@ -259,7 +259,7 @@ export const MENU_ITEMS = [
   {
     id: "frozen-maracuya-medio-litro", category: "jugos", name: "Frozen de Maracuyá (1/2 Litro)",
     description: "Medio litro de frozen refrescante de maracuyá.",
-    price: 12.0, tag: "Frozen", featured: false, image: "", available: true, optionGroup: "frozen",
+    price: 12.0, tag: "Frozen", featured: false, bestseller: true, bestsellerLabel: "Refrescante", image: "", available: true, optionGroup: "frozen",
   },
   {
     id: "frozen-maracuya-1l", category: "jugos", name: "Frozen de Maracuyá (1 Litro)",

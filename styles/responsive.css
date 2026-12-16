@@ -13,14 +13,6 @@
   display: block;
 }
 
-/* Teléfonos muy compactos */
-@media (max-width: 360px) {
-  .category-chip {
-    padding: 7px 12px;
-    font-size: 0.8rem;
-  }
-}
-
 /* Tablet vertical y horizontal */
 @media (min-width: 640px) {
   .app-shell {
@@ -83,13 +75,6 @@
 
   .section-title {
     font-size: 1.42rem;
-  }
-
-  .category-chips {
-    justify-content: flex-start;
-    gap: 8px;
-    padding: 4px 2px 14px;
-    margin-bottom: 14px;
   }
 
   .menu-list {
@@ -336,11 +321,6 @@
     transform: translateY(-2px);
     border-color: var(--border-gold);
     box-shadow: 0 10px 26px rgba(22, 66, 44, 0.11);
-  }
-
-  .category-chip:hover {
-    color: var(--cream);
-    border-color: var(--border-gold);
   }
 
   .social-card-btn:hover,

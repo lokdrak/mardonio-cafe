@@ -13,6 +13,7 @@ import {
 import { createCartStore } from "./state/cart-store.js";
 import { openWhatsApp } from "./services/whatsapp-service.js";
 import {
+  renderBestsellers,
   renderCategories,
   renderHero,
   renderMenuList,
@@ -231,16 +232,19 @@ function initApp() {
   });
 
   const categoriesContainer = document.getElementById("category-chips");
+  const bestsellersSection = document.getElementById("bestsellers-section");
+  const bestsellersContainer = document.getElementById("bestsellers-list");
   const menuContainer = document.getElementById("menu-list");
 
   function renderCatalog() {
+    const getItemQty = (id) => store.getItemQty(id);
+    const { currencySymbol } = STORE_CONFIG;
+    renderBestsellers(bestsellersContainer, bestsellersSection, {
+      menuItems: MENU_ITEMS, searchQuery: appState.searchQuery, getItemQty, currencySymbol,
+    });
     renderCategories(categoriesContainer, MENU_CATEGORIES, appState.activeCategory);
     renderMenuList(menuContainer, {
-      menuItems: MENU_ITEMS,
-      activeCategory: appState.activeCategory,
-      searchQuery: appState.searchQuery,
-      getItemQty: (id) => store.getItemQty(id),
-      currencySymbol: STORE_CONFIG.currencySymbol,
+      menuItems: MENU_ITEMS, activeCategory: appState.activeCategory, searchQuery: appState.searchQuery, getItemQty, currencySymbol,
     });
   }
 
@@ -328,9 +332,12 @@ function initApp() {
     }
     appState.activeCategory = btn.dataset.cat;
     renderCatalog();
+    categoriesContainer
+      .querySelector(".category-tile.is-active")
+      ?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
   });
 
-  menuContainer?.addEventListener("click", (e) => {
+  function handleCatalogClick(e) {
     const addBtn = e.target.closest("[data-add-id]");
     if (addBtn) {
       const added = store.addItem(addBtn.dataset.addId);
@@ -339,28 +346,22 @@ function initApp() {
       }
       return;
     }
-
     const decBtn = e.target.closest("[data-dec-item]");
     if (decBtn) {
       store.decrementItem(decBtn.dataset.decItem);
       return;
     }
-
     if (e.target.closest(".menu-inline-qty")) {
       return;
     }
-
     const card = e.target.closest("[data-card-item]");
     if (card) {
       customizeModal.openForNew(card.dataset.cardItem);
     }
-  });
+  }
 
-  menuContainer?.addEventListener("keydown", (e) => {
-    if (e.key !== "Enter" && e.key !== " ") {
-      return;
-    }
-    if (e.target.closest("button")) {
+  function handleCatalogKeydown(e) {
+    if ((e.key !== "Enter" && e.key !== " ") || e.target.closest("button")) {
       return;
     }
     const card = e.target.closest("[data-card-item]");
@@ -368,7 +369,12 @@ function initApp() {
       e.preventDefault();
       customizeModal.openForNew(card.dataset.cardItem);
     }
-  });
+  }
+
+  bestsellersContainer?.addEventListener("click", handleCatalogClick);
+  bestsellersContainer?.addEventListener("keydown", handleCatalogKeydown);
+  menuContainer?.addEventListener("click", handleCatalogClick);
+  menuContainer?.addEventListener("keydown", handleCatalogKeydown);
 
   document.getElementById("social-links")?.addEventListener("click", (e) => {
     const pendingBtn = e.target.closest("[data-social-pending]");

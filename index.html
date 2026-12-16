@@ -20,14 +20,15 @@
   />
   <link rel="icon" type="image/webp" href="./assets/logo-mardonio-oficial.webp" />
   <link rel="apple-touch-icon" href="./assets/icon-192.png" />
-  <link rel="manifest" href="./manifest.webmanifest?v=2026.12.15.1" />
+  <link rel="manifest" href="./manifest.webmanifest?v=2026.12.16.1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>Mardonio Chicharronería Café | Carta Digital &amp; Club</title>
-  <link rel="stylesheet" href="./styles/theme.css?v=2026.12.15.1" />
-  <link rel="stylesheet" href="./styles/carta-modals.css?v=2026.12.15.1" />
-  <link rel="stylesheet" href="./styles/checkout.css?v=2026.12.15.1" />
-  <link rel="stylesheet" href="./styles/fideliza.css?v=2026.12.15.1" />
-  <link rel="stylesheet" href="./styles/responsive.css?v=2026.12.15.1" />
+  <link rel="stylesheet" href="./styles/theme.css?v=2026.12.16.1" />
+  <link rel="stylesheet" href="./styles/carta-modals.css?v=2026.12.16.1" />
+  <link rel="stylesheet" href="./styles/checkout.css?v=2026.12.16.1" />
+  <link rel="stylesheet" href="./styles/fideliza.css?v=2026.12.16.1" />
+  <link rel="stylesheet" href="./styles/responsive.css?v=2026.12.16.1" />
+  <link rel="stylesheet" href="./styles/catalog-discovery.css?v=2026.12.16.1" />
 </head>
 <body>
   <div class="app-shell">
@@ -119,21 +120,8 @@
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
-          <input
-            type="search"
-            id="input-menu-search"
-            class="search-input"
-            placeholder="Buscar chicharrón, café, jugos..."
-            aria-label="Buscar en la carta"
-            autocomplete="off"
-          />
-          <button
-            type="button"
-            id="btn-clear-search"
-            class="search-clear-btn"
-            aria-label="Limpiar búsqueda"
-            hidden
-          >&times;</button>
+          <input type="search" id="input-menu-search" class="search-input" placeholder="Buscar chicharrón, café, jugos..." aria-label="Buscar en la carta" autocomplete="off" />
+          <button type="button" id="btn-clear-search" class="search-clear-btn" aria-label="Limpiar búsqueda" hidden>&times;</button>
         </div>
 
         <!-- Hero editorial sobre fotografía -->
@@ -165,6 +153,15 @@
           </div>
           <span id="hero-price-label" hidden>A SOLO</span>
         </article>
+
+        <!-- Los Más Pedidos -->
+        <section id="bestsellers-section" class="bestsellers-section" aria-label="Los más pedidos">
+          <div class="section-header">
+            <h2 class="section-title">Los Más Pedidos</h2>
+            <span class="section-badge section-badge-warm">★ Favoritos</span>
+          </div>
+          <div class="bestsellers-track" id="bestsellers-list"></div>
+        </section>
 
         <!-- Filtros de categoría -->
         <div class="section-header">

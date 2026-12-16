@@ -243,6 +243,57 @@ export function renderBestsellers(
     .join("");
 }
 
+function renderMenuCard(item, { getItemQty, currencySymbol }) {
+  const isAvailable = item.available !== false;
+  const qty = isAvailable ? getItemQty(item.id) : 0;
+  const itemIdAttr = escapeHtml(item.id);
+  const itemName = escapeHtml(item.name);
+
+  const thumbHtml = item.image
+    ? `<img src="${escapeHtml(item.image)}" alt="${itemName}" class="menu-item-thumb" loading="lazy" />`
+    : "";
+
+  const actionHtml = !isAvailable
+    ? `<span class="menu-tag menu-tag-soldout">Agotado</span>`
+    : buildItemActionHtml(itemIdAttr, itemName, qty);
+
+  let badgeHtml = "";
+  if (isAvailable) {
+    if (item.tag) {
+      let tagClass = "menu-tag";
+      if (item.tag === "Especialidad") {
+        tagClass += " menu-tag-specialty";
+      } else if (item.tag === "Clásico") {
+        tagClass += " menu-tag-classic";
+      }
+      badgeHtml = `<span class="${tagClass}">${escapeHtml(item.tag)}</span>`;
+    } else if (item.bestseller) {
+      badgeHtml = `<span class="menu-tag menu-tag-bestseller">★ Más pedido</span>`;
+    }
+  }
+
+  const cardInteractiveAttrs = isAvailable
+    ? `data-card-item="${itemIdAttr}" role="button" tabindex="0"`
+    : "";
+
+  return `
+    <article class="menu-item-card ${item.featured ? "is-featured" : ""} ${!isAvailable ? "is-unavailable" : ""}" ${cardInteractiveAttrs}>
+      ${thumbHtml}
+      <div class="menu-item-info">
+        <div class="menu-item-top">
+          <h3 class="menu-item-name">${itemName}</h3>
+          ${badgeHtml}
+        </div>
+        <p class="menu-item-desc">${escapeHtml(item.description)}</p>
+        <div class="menu-item-footer">
+          <span class="menu-item-price">${formatMoney(item.price, currencySymbol)}</span>
+        </div>
+      </div>
+      ${actionHtml}
+    </article>
+  `;
+}
+
 export function renderMenuList(
   container,
   { menuItems, activeCategory, searchQuery = "", getItemQty, currencySymbol = "S/" }
@@ -264,53 +315,47 @@ export function renderMenuList(
     : byCategory;
 
   if (filtered.length === 0) {
+    container.classList?.remove("is-grouped");
     container.innerHTML = `<p class="config-hint">No encontramos productos que coincidan con tu búsqueda.</p>`;
     return;
   }
 
-  container.innerHTML = filtered
-    .map((item) => {
-      const isAvailable = item.available !== false;
-      const qty = isAvailable ? getItemQty(item.id) : 0;
-      const itemIdAttr = escapeHtml(item.id);
-      const itemName = escapeHtml(item.name);
+  const hasSubGroups =
+    activeCategory !== "todos" &&
+    !normalizedQuery &&
+    filtered.some((item) => Boolean(item.subGroup));
 
-      const thumbHtml = item.image
-        ? `<img src="${escapeHtml(item.image)}" alt="${itemName}" class="menu-item-thumb" loading="lazy" />`
-        : "";
+  if (!hasSubGroups) {
+    container.classList?.remove("is-grouped");
+    container.innerHTML = filtered
+      .map((item) => renderMenuCard(item, { getItemQty, currencySymbol }))
+      .join("");
+    return;
+  }
 
-      const actionHtml = !isAvailable
-        ? `<span class="menu-tag menu-tag-soldout">Agotado</span>`
-        : buildItemActionHtml(itemIdAttr, itemName, qty);
+  const grouped = new Map();
+  filtered.forEach((item) => {
+    const key = item.subGroup || "Otros";
+    if (!grouped.has(key)) {
+      grouped.set(key, []);
+    }
+    grouped.get(key).push(item);
+  });
 
-      let badgeHtml = "";
-      if (isAvailable) {
-        if (item.tag) {
-          badgeHtml = `<span class="menu-tag">${escapeHtml(item.tag)}</span>`;
-        } else if (item.bestseller) {
-          badgeHtml = `<span class="menu-tag menu-tag-bestseller">★ Más pedido</span>`;
-        }
-      }
-
-      const cardInteractiveAttrs = isAvailable
-        ? `data-card-item="${itemIdAttr}" role="button" tabindex="0"`
-        : "";
-
+  container.classList?.add("is-grouped");
+  container.innerHTML = Array.from(grouped.entries())
+    .map(([groupName, groupItems]) => {
+      const cardsHtml = groupItems
+        .map((item) => renderMenuCard(item, { getItemQty, currencySymbol }))
+        .join("");
       return `
-        <article class="menu-item-card ${item.featured ? "is-featured" : ""} ${!isAvailable ? "is-unavailable" : ""}" ${cardInteractiveAttrs}>
-          ${thumbHtml}
-          <div class="menu-item-info">
-            <div class="menu-item-top">
-              <h3 class="menu-item-name">${itemName}</h3>
-              ${badgeHtml}
-            </div>
-            <p class="menu-item-desc">${escapeHtml(item.description)}</p>
-            <div class="menu-item-footer">
-              <span class="menu-item-price">${formatMoney(item.price, currencySymbol)}</span>
-            </div>
+        <div class="menu-subgroup">
+          <div class="menu-subgroup-head">
+            <h3 class="menu-subgroup-title">${escapeHtml(groupName)}</h3>
+            <span class="menu-subgroup-count">${groupItems.length}</span>
           </div>
-          ${actionHtml}
-        </article>
+          <div class="menu-subgroup-grid">${cardsHtml}</div>
+        </div>
       `;
     })
     .join("");

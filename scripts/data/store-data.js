@@ -107,6 +107,7 @@ export const MENU_CATEGORIES = [
   { id: "sanguches", label: "Sánguches", shortLabel: "Sánguches" },
   { id: "kilos", label: "Por Kilo / ½ Kg", shortLabel: "Por Kilo" },
   { id: "cafes", label: "Cafés", shortLabel: "Cafés" },
+  { id: "tes", label: "Tés e Infusiones", shortLabel: "Tés" },
   { id: "jugos", label: "Jugos y Frozen", shortLabel: "Jugos" },
 ];
 
@@ -177,103 +178,103 @@ export const MENU_ITEMS = [
     price: 70.0, tag: "", featured: false, image: "", available: true, optionGroup: "",
   },
   {
-    id: "cafe-convencional", category: "cafes", name: "Café convencional",
-    description: "Taza caliente de café pasado tradicional.",
-    price: 5.0, tag: "", featured: false, image: "", available: true, optionGroup: "cafe-caliente",
-  },
-  {
-    id: "cafe-expreso", category: "cafes", name: "Café Expreso Especialidad",
+    id: "cafe-expreso", category: "cafes", subGroup: "Especialidad · Calientes", name: "Café Expreso Especialidad",
     description: "Shot intenso de café de especialidad recién molido.",
-    price: 10.0, tag: "", featured: false, image: "", available: true, optionGroup: "cafe-caliente",
+    price: 10.0, tag: "Especialidad", featured: false, image: "", available: true, optionGroup: "cafe-caliente",
   },
   {
-    id: "cafe-americano", category: "cafes", name: "Café Americano Especialidad",
+    id: "cafe-americano", category: "cafes", subGroup: "Especialidad · Calientes", name: "Café Americano Especialidad",
     description: "Taza caliente de café americano de especialidad.",
-    price: 10.0, tag: "", featured: false, image: "", available: true, optionGroup: "cafe-caliente",
+    price: 10.0, tag: "Especialidad", featured: false, image: "", available: true, optionGroup: "cafe-caliente",
   },
   {
-    id: "capuchino", category: "cafes", name: "Capuchino Especialidad",
+    id: "capuchino", category: "cafes", subGroup: "Especialidad · Calientes", name: "Capuchino Especialidad",
     description: "Expreso de especialidad con leche vaporizada cremosa.",
-    price: 15.0, tag: "", featured: false, bestseller: true, bestsellerLabel: "Favorito café", image: "", available: true, optionGroup: "cafe-caliente",
+    price: 15.0, tag: "Especialidad", featured: false, bestseller: true, bestsellerLabel: "Favorito café", image: "", available: true, optionGroup: "cafe-caliente",
   },
   {
-    id: "frappe-cafe-comercial", category: "cafes", name: "Frappe Normal (de café)",
-    description: "Bebida fría batida con café clásico.",
-    price: 12.0, tag: "Frío", featured: false, image: "", available: true, optionGroup: "cafe-frio",
-  },
-  {
-    id: "frappe-cafe", category: "cafes", name: "Frappe Especial",
+    id: "frappe-cafe", category: "cafes", subGroup: "Cafés Fríos y Frappes", name: "Frappe Especial",
     description: "Bebida fría batida con café de especialidad.",
-    price: 15.0, tag: "Frío", featured: false, image: "", available: true, optionGroup: "cafe-frio",
+    price: 15.0, tag: "Especialidad", featured: false, image: "", available: true, optionGroup: "cafe-frio",
   },
   {
-    id: "pasion-coffee", category: "cafes", name: "Pasión Coffee",
+    id: "pasion-coffee", category: "cafes", subGroup: "Cafés Fríos y Frappes", name: "Pasión Coffee",
     description: "Refrescante combinación fría de café de especialidad y maracuyá.",
-    price: 15.0, tag: "Frío", featured: false, image: "", available: true, optionGroup: "cafe-frio",
+    price: 15.0, tag: "Especialidad", featured: false, image: "", available: true, optionGroup: "cafe-frio",
   },
   {
-    id: "jarrita-te", category: "cafes", name: "Jarrita de Té",
+    id: "frappe-cafe-comercial", category: "cafes", subGroup: "Cafés Fríos y Frappes", name: "Frappe Normal (de café)",
+    description: "Bebida fría batida con café clásico.",
+    price: 12.0, tag: "Clásico", featured: false, image: "", available: true, optionGroup: "cafe-frio",
+  },
+  {
+    id: "cafe-convencional", category: "cafes", subGroup: "Café Convencional", name: "Café convencional",
+    description: "Taza caliente de café pasado tradicional.",
+    price: 5.0, tag: "Clásico", featured: false, image: "", available: true, optionGroup: "cafe-caliente",
+  },
+  {
+    id: "jarrita-te", category: "tes", name: "Jarrita de Té",
     description: "Jarrita caliente de té aromático de la casa.",
-    price: 12.0, tag: "", featured: false, image: "", available: true, optionGroup: "cafe-caliente",
+    price: 12.0, tag: "Caliente", featured: false, image: "", available: true, optionGroup: "cafe-caliente",
   },
   {
-    id: "jugo-papaya", category: "jugos", name: "Jugo de Papaya (16 oz)",
-    description: "Vaso grande de 16 oz de papaya natural recién licuada.",
-    price: 10.0, tag: "", featured: false, image: "", available: true, optionGroup: "jugos",
-  },
-  {
-    id: "jugo-pina", category: "jugos", name: "Jugo de Piña (16 oz)",
-    description: "Vaso grande de 16 oz de piña fresca natural.",
-    price: 10.0, tag: "", featured: false, image: "", available: true, optionGroup: "jugos",
-  },
-  {
-    id: "jugo-surtido", category: "jugos", name: "Jugo Surtido (16 oz)",
-    description: "Vaso grande de 16 oz de frutas frescas de estación.",
-    price: 10.0, tag: "", featured: false, image: "", available: true, optionGroup: "jugos",
-  },
-  {
-    id: "jugo-fresa", category: "jugos", name: "Jugo de Fresa (16 oz)",
-    description: "Vaso grande de 16 oz de fresa natural recién licuada.",
-    price: 15.0, tag: "", featured: false, image: "", available: true, optionGroup: "jugos",
-  },
-  {
-    id: "jugo-fresa-leche", category: "jugos", name: "Jugo de Fresa con Leche (16 oz)",
-    description: "Vaso grande de 16 oz de fresa natural licuada con leche.",
-    price: 20.0, tag: "", featured: false, image: "", available: true, optionGroup: "jugos",
-  },
-  {
-    id: "jugo-especial", category: "jugos", name: "Jugo Especial (16 oz)",
-    description: "Vaso grande de 16 oz de nuestro jugo especial de la casa.",
-    price: 20.0, tag: "Especial", featured: false, image: "", available: true, optionGroup: "jugos",
-  },
-  {
-    id: "maracuya-medio-litro", category: "jugos", name: "Maracuyá (1/2 Litro)",
-    description: "Refrescante bebida natural de maracuyá en presentación de medio litro.",
-    price: 8.0, tag: "", featured: false, image: "", available: true, optionGroup: "jugos",
-  },
-  {
-    id: "maracuya-1l", category: "jugos", name: "Maracuyá (1 Litro)",
-    description: "Botella de 1 litro de refrescante bebida natural de maracuyá.",
-    price: 15.0, tag: "", featured: false, image: "", available: true, optionGroup: "jugos",
-  },
-  {
-    id: "frozen-maracuya-medio-litro", category: "jugos", name: "Frozen de Maracuyá (1/2 Litro)",
-    description: "Medio litro de frozen refrescante de maracuyá.",
-    price: 12.0, tag: "Frozen", featured: false, bestseller: true, bestsellerLabel: "Refrescante", image: "", available: true, optionGroup: "frozen",
-  },
-  {
-    id: "frozen-maracuya-1l", category: "jugos", name: "Frozen de Maracuyá (1 Litro)",
-    description: "Botella de 1 litro de frozen refrescante de maracuyá.",
-    price: 19.0, tag: "Frozen", featured: false, image: "", available: true, optionGroup: "frozen",
-  },
-  {
-    id: "te-helado", category: "jugos", name: "Té Helado",
+    id: "te-helado", category: "tes", name: "Té Helado",
     description: "Vaso refrescante de té helado de la casa.",
     price: 12.0, tag: "Frío", featured: false, image: "", available: true, optionGroup: "cafe-frio",
   },
   {
-    id: "te-frozen", category: "jugos", name: "Té Frozen",
+    id: "te-frozen", category: "tes", name: "Té Frozen",
     description: "Bebida granizada refrescante de té.",
     price: 12.0, tag: "Frozen", featured: false, image: "", available: true, optionGroup: "frozen",
+  },
+  {
+    id: "jugo-papaya", category: "jugos", subGroup: "Jugos Naturales (16 oz)", name: "Jugo de Papaya (16 oz)",
+    description: "Vaso grande de 16 oz de papaya natural recién licuada.",
+    price: 10.0, tag: "", featured: false, image: "", available: true, optionGroup: "jugos",
+  },
+  {
+    id: "jugo-pina", category: "jugos", subGroup: "Jugos Naturales (16 oz)", name: "Jugo de Piña (16 oz)",
+    description: "Vaso grande de 16 oz de piña fresca natural.",
+    price: 10.0, tag: "", featured: false, image: "", available: true, optionGroup: "jugos",
+  },
+  {
+    id: "jugo-surtido", category: "jugos", subGroup: "Jugos Naturales (16 oz)", name: "Jugo Surtido (16 oz)",
+    description: "Vaso grande de 16 oz de frutas frescas de estación.",
+    price: 10.0, tag: "", featured: false, image: "", available: true, optionGroup: "jugos",
+  },
+  {
+    id: "jugo-fresa", category: "jugos", subGroup: "Jugos Naturales (16 oz)", name: "Jugo de Fresa (16 oz)",
+    description: "Vaso grande de 16 oz de fresa natural recién licuada.",
+    price: 15.0, tag: "", featured: false, image: "", available: true, optionGroup: "jugos",
+  },
+  {
+    id: "jugo-fresa-leche", category: "jugos", subGroup: "Jugos Naturales (16 oz)", name: "Jugo de Fresa con Leche (16 oz)",
+    description: "Vaso grande de 16 oz de fresa natural licuada con leche.",
+    price: 20.0, tag: "", featured: false, image: "", available: true, optionGroup: "jugos",
+  },
+  {
+    id: "jugo-especial", category: "jugos", subGroup: "Jugos Naturales (16 oz)", name: "Jugo Especial (16 oz)",
+    description: "Vaso grande de 16 oz de nuestro jugo especial de la casa.",
+    price: 20.0, tag: "Especial", featured: false, image: "", available: true, optionGroup: "jugos",
+  },
+  {
+    id: "maracuya-medio-litro", category: "jugos", subGroup: "Maracuyá y Frozen", name: "Maracuyá (1/2 Litro)",
+    description: "Refrescante bebida natural de maracuyá en presentación de medio litro.",
+    price: 8.0, tag: "", featured: false, image: "", available: true, optionGroup: "jugos",
+  },
+  {
+    id: "maracuya-1l", category: "jugos", subGroup: "Maracuyá y Frozen", name: "Maracuyá (1 Litro)",
+    description: "Botella de 1 litro de refrescante bebida natural de maracuyá.",
+    price: 15.0, tag: "", featured: false, image: "", available: true, optionGroup: "jugos",
+  },
+  {
+    id: "frozen-maracuya-medio-litro", category: "jugos", subGroup: "Maracuyá y Frozen", name: "Frozen de Maracuyá (1/2 Litro)",
+    description: "Medio litro de frozen refrescante de maracuyá.",
+    price: 12.0, tag: "Frozen", featured: false, bestseller: true, bestsellerLabel: "Refrescante", image: "", available: true, optionGroup: "frozen",
+  },
+  {
+    id: "frozen-maracuya-1l", category: "jugos", subGroup: "Maracuyá y Frozen", name: "Frozen de Maracuyá (1 Litro)",
+    description: "Botella de 1 litro de frozen refrescante de maracuyá.",
+    price: 19.0, tag: "Frozen", featured: false, image: "", available: true, optionGroup: "frozen",
   },
 ];

@@ -62,6 +62,13 @@ export const CATEGORY_ICONS = {
       <path d="M7.5 3.5c0 1.4 1.2 1.8 1.2 3.2M11.5 3c0 1.5 1.2 1.9 1.2 3.4M15 3.5c0 1.4 1 1.8 1 3.2"></path>
     </svg>
   `,
+  tes: `
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M18.5 5.5c-5.5 0-10.5 3-12 8.5 4.5 1.5 9.5-.5 12-8.5z" fill="currentColor" fill-opacity="0.16"></path>
+      <path d="M6.5 14c-1 2.2-1.8 4-2.5 5.5"></path>
+      <path d="M9.5 12.5c2-1.5 4-2.8 6-4"></path>
+    </svg>
+  `,
   jugos: `
     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M6.5 8h11l-1.4 12.2a1.2 1.2 0 0 1-1.2 1.1H9.1a1.2 1.2 0 0 1-1.2-1.1L6.5 8z" fill="currentColor" fill-opacity="0.14"></path>

@@ -115,10 +115,11 @@ export function createCustomizeModal({
     addonSelections = {};
     groups.forEach((group) => {
       if (group.type === "addon") {
-        const prefix = String(group.choiceLabel || "").toLowerCase();
-        const hasAddon = currentOptions.some((opt) =>
-          String(opt || "").toLowerCase().startsWith(prefix)
-        );
+        const prefix = String(group.choiceLabel || "").trim().toLowerCase();
+        const hasAddon = currentOptions.some((opt) => {
+          const baseLabel = String(opt || "").split(" (")[0].trim().toLowerCase();
+          return baseLabel === prefix;
+        });
         addonSelections[group.id] = lineKey ? hasAddon : Boolean(group.defaultSelected);
       } else {
         const matched = group.choices.find((choice) => currentOptions.includes(choice));

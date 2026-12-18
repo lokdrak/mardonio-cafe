@@ -1,6 +1,7 @@
 /**
  * Estado global del carrito con variantes por producto, notas y persistencia en localStorage.
  */
+import { PACKAGING_PRICES, getPackagingNeedsForCategory } from "../data/store-data.js";
 
 const CART_STORAGE_KEY = "mardonio_cart_state_v3";
 
@@ -132,8 +133,36 @@ export function createCartStore({ menuItems, defaultPayment = "Efectivo", initia
     return getItems().reduce((sum, item) => sum + item.qty, 0);
   }
 
-  function getTotalAmount() {
+  function getItemsSubtotal() {
     return getItems().reduce((sum, item) => sum + item.subtotal, 0);
+  }
+
+  function getPackagingSummary() {
+    const enabled = state.orderMeta.mode === "pickup" || state.orderMeta.mode === "delivery";
+    if (!enabled) {
+      return { enabled: false, taperQty: 0, vasoQty: 0, taperTotal: 0, vasoTotal: 0, total: 0 };
+    }
+    let taperQty = 0;
+    let vasoQty = 0;
+    for (const item of getItems()) {
+      const needs = getPackagingNeedsForCategory(item.category);
+      taperQty += needs.taper * item.qty;
+      vasoQty += needs.vaso * item.qty;
+    }
+    const taperTotal = taperQty * PACKAGING_PRICES.taper.price;
+    const vasoTotal = vasoQty * PACKAGING_PRICES.vaso.price;
+    return {
+      enabled: true,
+      taperQty,
+      vasoQty,
+      taperTotal,
+      vasoTotal,
+      total: taperTotal + vasoTotal,
+    };
+  }
+
+  function getTotalAmount() {
+    return getItemsSubtotal() + getPackagingSummary().total;
   }
 
   function getOrderMeta() {
@@ -144,6 +173,8 @@ export function createCartStore({ menuItems, defaultPayment = "Efectivo", initia
     return {
       items: getItems(),
       totalQty: getTotalQty(),
+      itemsSubtotal: getItemsSubtotal(),
+      packaging: getPackagingSummary(),
       totalAmount: getTotalAmount(),
       orderMeta: getOrderMeta(),
     };

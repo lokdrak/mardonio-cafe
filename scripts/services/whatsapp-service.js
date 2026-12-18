@@ -29,7 +29,7 @@ export function validateOrderForWhatsApp({ items, orderMeta }) {
   return { valid: true, error: "", field: null };
 }
 
-export function buildOrderMessage({ brandName, currencySymbol = "S/", items, totalAmount, orderMeta }) {
+export function buildOrderMessage({ brandName, currencySymbol = "S/", items, totalAmount, orderMeta, packaging = null }) {
   let header = "*PEDIDO PARA LLEVAR*";
   if (orderMeta.mode === "table") {
     header = `*PEDIDO EN MESA - MESA ${orderMeta.tableNumber}*`;
@@ -49,6 +49,15 @@ export function buildOrderMessage({ brandName, currencySymbol = "S/", items, tot
     }
     return `${mainLine}\n  ↳ ${customParts.join(" · ")}`;
   });
+
+  if (packaging?.enabled && packaging.total > 0) {
+    if (packaging.taperQty > 0) {
+      lines.push(`• ${packaging.taperQty}x Táper para llevar (${formatMoney(packaging.taperTotal, currencySymbol)})`);
+    }
+    if (packaging.vasoQty > 0) {
+      lines.push(`• ${packaging.vasoQty}x Vaso para llevar (${formatMoney(packaging.vasoTotal, currencySymbol)})`);
+    }
+  }
 
   const details = [
     `*Total:* ${formatMoney(totalAmount, currencySymbol)}`,

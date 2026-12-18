@@ -1,4 +1,4 @@
-const CACHE_VERSION = "mardonio-v2026.12.16.3";
+const CACHE_VERSION = "mardonio-v2026.12.18.1";
 
 self.addEventListener("install", () => {
   self.skipWaiting();

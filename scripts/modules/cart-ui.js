@@ -53,7 +53,7 @@ export function createCartUI({ store, config, onToast, getPhone, onEditLine, onS
       return;
     }
 
-    itemsListEl.innerHTML = snapshot.items
+    const rowsHtml = snapshot.items
       .map((entry) => {
         const lineKeyAttr = escapeHtml(entry.lineKey);
         const detailParts = [
@@ -86,6 +86,26 @@ export function createCartUI({ store, config, onToast, getPhone, onEditLine, onS
       })
       .join("");
 
+    let packagingHtml = "";
+    const pkg = snapshot.packaging;
+    if (pkg?.enabled && pkg.total > 0) {
+      const pkgParts = [];
+      if (pkg.taperQty > 0) pkgParts.push(`${pkg.taperQty} táper${pkg.taperQty === 1 ? "" : "es"}`);
+      if (pkg.vasoQty > 0) pkgParts.push(`${pkg.vasoQty} vaso${pkg.vasoQty === 1 ? "" : "s"}`);
+      packagingHtml = `
+        <div class="cart-row">
+          <div class="cart-row-info">
+            <strong>Envases para llevar (automático)</strong>
+            <div class="cart-item-meta">${escapeHtml(pkgParts.join(" · "))}</div>
+            <div class="cart-row-sub">
+              <span>${formatMoney(pkg.total, config.currencySymbol)}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    itemsListEl.innerHTML = rowsHtml + packagingHtml;
     totalAmountEl.textContent = formatMoney(snapshot.totalAmount, config.currencySymbol);
   }
 
@@ -277,6 +297,7 @@ export function createCartUI({ store, config, onToast, getPhone, onEditLine, onS
         items: snapshot.items,
         totalAmount: snapshot.totalAmount,
         orderMeta: snapshot.orderMeta,
+        packaging: snapshot.packaging,
       });
 
       openWhatsApp(getPhone(), message);

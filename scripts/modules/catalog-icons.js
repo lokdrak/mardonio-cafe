@@ -62,6 +62,14 @@ export const CATEGORY_ICONS = {
       <path d="M7.5 3.5c0 1.4 1.2 1.8 1.2 3.2M11.5 3c0 1.5 1.2 1.9 1.2 3.4M15 3.5c0 1.4 1 1.8 1 3.2"></path>
     </svg>
   `,
+  frappes: `
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M7 10h10l-1.3 10a1.3 1.3 0 0 1-1.3 1.1H9.6A1.3 1.3 0 0 1 8.3 20L7 10z" fill="currentColor" fill-opacity="0.14"></path>
+      <path d="M6.5 10a5.5 5.5 0 0 1 11 0" fill="currentColor" fill-opacity="0.18"></path>
+      <path d="M12 4.5V2.5l3-1"></path>
+      <path d="M9 14.5h6"></path>
+    </svg>
+  `,
   tes: `
     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M18.5 5.5c-5.5 0-10.5 3-12 8.5 4.5 1.5 9.5-.5 12-8.5z" fill="currentColor" fill-opacity="0.16"></path>
@@ -76,6 +84,13 @@ export const CATEGORY_ICONS = {
       <path d="M13 8V4.2l3.8-1.4"></path>
       <path d="M8.5 12.5c1.2.8 2.4.8 3.5 0s2.3-.8 3.5 0"></path>
       <circle cx="17.5" cy="7.5" r="2.5" fill="currentColor" fill-opacity="0.18"></circle>
+    </svg>
+  `,
+  cremoladas: `
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M7 11h10l-1.4 9.2a1.2 1.2 0 0 1-1.2 1H9.6a1.2 1.2 0 0 1-1.2-1L7 11z" fill="currentColor" fill-opacity="0.14"></path>
+      <path d="M6.8 11c0-3 2.3-5.2 5.2-5.2s5.2 2.2 5.2 5.2" fill="currentColor" fill-opacity="0.2"></path>
+      <path d="M13.5 5.8L16 2.5"></path>
     </svg>
   `,
 };

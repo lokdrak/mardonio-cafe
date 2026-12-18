@@ -120,14 +120,28 @@ export const OPTION_PRESETS = {
   ],
 };
 
+export const PACKAGING_PRICES = {
+  taper: { label: "Táper para llevar", price: 2.0 },
+  vaso: { label: "Vaso para llevar", price: 2.0 },
+};
+
+export function getPackagingNeedsForCategory(category) {
+  if (category === "sanguches" || category === "kilos") return { taper: 1, vaso: 0 };
+  if (["cafes", "frappes", "tes", "jugos", "cremoladas"].includes(category)) return { taper: 0, vaso: 1 };
+  if (category === "promos") return { taper: 1, vaso: 1 };
+  return { taper: 0, vaso: 0 };
+}
+
 export const MENU_CATEGORIES = [
   { id: "todos", label: "Todos", shortLabel: "Todos" },
   { id: "promos", label: "Promos", shortLabel: "Promos", accent: "promo" },
   { id: "sanguches", label: "Sánguches", shortLabel: "Sánguches" },
   { id: "kilos", label: "Porciones", shortLabel: "Porciones" },
   { id: "cafes", label: "Cafés", shortLabel: "Cafés" },
+  { id: "frappes", label: "Frappes", shortLabel: "Frappes" },
   { id: "tes", label: "Tés e Infusiones", shortLabel: "Tés" },
-  { id: "jugos", label: "Jugos y Cremoladas", shortLabel: "Jugos" },
+  { id: "jugos", label: "Jugos", shortLabel: "Jugos" },
+  { id: "cremoladas", label: "Cremoladas", shortLabel: "Cremoladas" },
 ];
 
 export const MENU_ITEMS = [
@@ -252,22 +266,22 @@ export const MENU_ITEMS = [
     price: 15.0, tag: "Especialidad", featured: false, bestseller: true, bestsellerLabel: "Favorito café", image: "", available: true, optionGroup: "cafe-caliente",
   },
   {
-    id: "frappe-cafe-comercial", category: "cafes", subGroup: "Frappes · Café Comercial", name: "Frappe",
+    id: "frappe-cafe-comercial", category: "frappes", subGroup: "Café Comercial", name: "Frappe",
     description: "Esencia de café, hielo granizado, azúcar y crema de café. 12 onzas.",
     price: 10.0, tag: "Clásico", featured: false, image: "", available: true, optionGroup: "frappe",
   },
   {
-    id: "pasion-coffee", category: "cafes", subGroup: "Frappes · Café Comercial", name: "Passion Coffee",
+    id: "pasion-coffee", category: "frappes", subGroup: "Café Comercial", name: "Passion Coffee",
     description: "Esencia de café, maracuyá, hielo granizado, azúcar y crema de café. 12 onzas.",
     price: 15.0, tag: "Clásico", featured: false, image: "", available: true, optionGroup: "frappe",
   },
   {
-    id: "frappe-cafe", category: "cafes", subGroup: "Frappes · Café de Especialidad", name: "Frappe Especialidad",
+    id: "frappe-cafe", category: "frappes", subGroup: "Café de Especialidad", name: "Frappe Especialidad",
     description: "Expreso café de especialidad origen Quillabamba, hielo granizado. 12 onzas.",
     price: 15.0, tag: "Especialidad", featured: false, image: "", available: true, optionGroup: "frappe",
   },
   {
-    id: "frappe-passion-especialidad", category: "cafes", subGroup: "Frappes · Café de Especialidad", name: "Frappe Passion Coffee",
+    id: "frappe-passion-especialidad", category: "frappes", subGroup: "Café de Especialidad", name: "Frappe Passion Coffee",
     description: "Expreso café de especialidad origen Quillabamba, maracuyá, hielo granizado. 12 onzas.",
     price: 20.0, tag: "Especialidad", featured: false, image: "", available: true, optionGroup: "frappe",
   },
@@ -317,27 +331,27 @@ export const MENU_ITEMS = [
     price: 20.0, tag: "Especial", featured: false, image: "", available: true, optionGroup: "jugos",
   },
   {
-    id: "cremolada-surtido", category: "jugos", subGroup: "Cremoladas (12 oz)", name: "Cremolada Surtido",
+    id: "cremolada-surtido", category: "cremoladas", subGroup: "Cremoladas (12 oz)", name: "Cremolada Surtido",
     description: "Papaya, piña, beterraga, hielo granizado y azúcar. 12 onzas.",
     price: 12.0, tag: "Cremolada", featured: false, image: "", available: true, optionGroup: "frozen",
   },
   {
-    id: "cremolada-maracuya", category: "jugos", subGroup: "Cremoladas (12 oz)", name: "Cremolada de Maracuyá",
+    id: "cremolada-maracuya", category: "cremoladas", subGroup: "Cremoladas (12 oz)", name: "Cremolada de Maracuyá",
     description: "Pulpa de maracuyá, hielo granizado y azúcar. 12 onzas.",
     price: 12.0, tag: "Cremolada", featured: false, image: "", available: true, optionGroup: "frozen",
   },
   {
-    id: "cremolada-pina", category: "jugos", subGroup: "Cremoladas (12 oz)", name: "Cremolada de Piña",
+    id: "cremolada-pina", category: "cremoladas", subGroup: "Cremoladas (12 oz)", name: "Cremolada de Piña",
     description: "Pulpa de piña, hielo granizado y azúcar. 12 onzas.",
     price: 14.0, tag: "Cremolada", featured: false, image: "", available: true, optionGroup: "frozen",
   },
   {
-    id: "cremolada-fresa", category: "jugos", subGroup: "Cremoladas (12 oz)", name: "Cremolada de Fresa",
+    id: "cremolada-fresa", category: "cremoladas", subGroup: "Cremoladas (12 oz)", name: "Cremolada de Fresa",
     description: "Fresa, hielo granizado y azúcar. 12 onzas.",
     price: 18.0, tag: "Cremolada", featured: false, image: "", available: true, optionGroup: "frozen",
   },
   {
-    id: "cremolada-fresa-leche", category: "jugos", subGroup: "Cremoladas (12 oz)", name: "Cremolada de Fresa con Leche",
+    id: "cremolada-fresa-leche", category: "cremoladas", subGroup: "Cremoladas (12 oz)", name: "Cremolada de Fresa con Leche",
     description: "Fresa, hielo granizado, leche y azúcar. 12 onzas.",
     price: 20.0, tag: "Cremolada", featured: false, image: "", available: true, optionGroup: "frozen",
   },

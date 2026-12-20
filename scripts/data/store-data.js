@@ -268,7 +268,7 @@ export const MENU_ITEMS = [
   {
     id: "frappe-cafe-comercial", category: "frappes", subGroup: "Café Comercial", name: "Frappe",
     description: "Esencia de café, hielo granizado, azúcar y crema de café. 12 onzas.",
-    price: 12.0, tag: "Clásico", featured: false, image: "", available: true, optionGroup: "frappe",
+    price: 14.0, tag: "Clásico", featured: false, image: "", available: true, optionGroup: "frappe",
   },
   {
     id: "pasion-coffee", category: "frappes", subGroup: "Café Comercial", name: "Passion Coffee",

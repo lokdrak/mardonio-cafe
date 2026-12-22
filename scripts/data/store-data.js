@@ -278,7 +278,7 @@ export const MENU_ITEMS = [
   {
     id: "frappe-cafe", category: "frappes", subGroup: "Café de Especialidad", name: "Frappe Especialidad",
     description: "Expreso café de especialidad origen Quillabamba, hielo granizado. 12 onzas.",
-    price: 15.0, tag: "Especialidad", featured: false, image: "", available: true, optionGroup: "frappe",
+    price: 20.0, tag: "Especialidad", featured: false, image: "", available: true, optionGroup: "frappe",
   },
   {
     id: "frappe-passion-especialidad", category: "frappes", subGroup: "Café de Especialidad", name: "Frappe Passion Coffee",

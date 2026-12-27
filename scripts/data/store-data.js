@@ -156,11 +156,6 @@ export const MENU_ITEMS = [
     price: 20.0, tag: "Favorito", featured: false, bestseller: true, bestsellerLabel: "Top #1", image: "", available: true, optionGroup: "sanguche-chicharron",
   },
   {
-    id: "pan-jamon-casa", category: "sanguches", name: "Pan con Jamón de la Casa",
-    description: "Pan, 150 g de jamón de la casa y sarsa.",
-    price: 22.0, tag: "", featured: false, image: "", available: true, optionGroup: "sanguche-clasico",
-  },
-  {
     id: "pan-jamon-pais", category: "sanguches", name: "Pan con Jamón del País",
     description: "Pan, 150 g de jamón del país y sarsa.",
     price: 25.0, tag: "", featured: false, image: "", available: true, optionGroup: "sanguche-clasico",
@@ -184,21 +179,6 @@ export const MENU_ITEMS = [
     id: "chicharron-cuarto-kg", category: "kilos", name: "Chicharrón (1/4 Kg)",
     description: "1/4 kilo de chicharrón 100% panceta.",
     price: 30.0, tag: "", featured: false, image: "", available: true, optionGroup: "",
-  },
-  {
-    id: "jamon-casa-1kg", category: "kilos", name: "Jamón de la Casa (1 Kg)",
-    description: "1 kilo de jamón 100% brazuelo.",
-    price: 120.0, tag: "", featured: false, image: "", available: true, optionGroup: "",
-  },
-  {
-    id: "jamon-casa-medio-kg", category: "kilos", name: "Jamón de la Casa (1/2 Kg)",
-    description: "1/2 kilo de jamón 100% brazuelo.",
-    price: 65.0, tag: "", featured: false, image: "", available: true, optionGroup: "",
-  },
-  {
-    id: "jamon-casa-cuarto-kg", category: "kilos", name: "Jamón de la Casa (1/4 Kg)",
-    description: "1/4 kilo de jamón 100% brazuelo.",
-    price: 35.0, tag: "", featured: false, image: "", available: true, optionGroup: "",
   },
   {
     id: "jamon-pais-1kg", category: "kilos", name: "Jamón del País (1 Kg)",
@@ -296,11 +276,6 @@ export const MENU_ITEMS = [
     price: 12.0, tag: "Frío", featured: false, image: "", available: true, optionGroup: "cafe-frio",
   },
   {
-    id: "te-frozen", category: "tes", name: "Té Frozen",
-    description: "Bebida granizada refrescante de té.",
-    price: 12.0, tag: "Frozen", featured: false, image: "", available: true, optionGroup: "frozen",
-  },
-  {
     id: "jugo-surtido", category: "jugos", subGroup: "Jugos Naturales (14 oz)", name: "Jugo Surtido (14 oz)",
     description: "Pulpa de papaya, piña, beterraga, agua y azúcar. 14 onzas.",
     price: 10.0, tag: "", featured: false, image: "", available: true, optionGroup: "jugos",
@@ -356,23 +331,8 @@ export const MENU_ITEMS = [
     price: 20.0, tag: "Cremolada", featured: false, image: "", available: true, optionGroup: "frozen",
   },
   {
-    id: "maracuya-medio-litro", category: "jugos", subGroup: "Maracuyá y Frozen", name: "Maracuyá (1/2 Litro)",
+    id: "maracuya-medio-litro", category: "jugos", subGroup: "Maracuyá", name: "Maracuyá (1/2 Litro)",
     description: "Refrescante bebida natural de maracuyá en presentación de medio litro.",
     price: 8.0, tag: "", featured: false, image: "", available: true, optionGroup: "jugos",
-  },
-  {
-    id: "maracuya-1l", category: "jugos", subGroup: "Maracuyá y Frozen", name: "Maracuyá (1 Litro)",
-    description: "Botella de 1 litro de refrescante bebida natural de maracuyá.",
-    price: 15.0, tag: "", featured: false, image: "", available: true, optionGroup: "jugos",
-  },
-  {
-    id: "frozen-maracuya-medio-litro", category: "jugos", subGroup: "Maracuyá y Frozen", name: "Frozen de Maracuyá (1/2 Litro)",
-    description: "Medio litro de frozen refrescante de maracuyá.",
-    price: 12.0, tag: "Frozen", featured: false, bestseller: true, bestsellerLabel: "Refrescante", image: "", available: true, optionGroup: "frozen",
-  },
-  {
-    id: "frozen-maracuya-1l", category: "jugos", subGroup: "Maracuyá y Frozen", name: "Frozen de Maracuyá (1 Litro)",
-    description: "Botella de 1 litro de frozen refrescante de maracuyá.",
-    price: 19.0, tag: "Frozen", featured: false, image: "", available: true, optionGroup: "frozen",
   },
 ];
